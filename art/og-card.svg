@@ -1,0 +1,39 @@
+<!-- Ferabido social card (1200x630). Original artwork for the Ferabido project, MIT licensed.
+     Render: rsvg-convert -w 1200 art/og-card.svg -o src/assets/og.png -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+<defs><linearGradient id="rg" gradientUnits="userSpaceOnUse" x1="80" y1="12" x2="22" y2="86"><stop offset="0" stop-color="#ffbe6b"/><stop offset=".42" stop-color="#f4722f"/><stop offset="1" stop-color="#b0380b"/></linearGradient><mask id="rh" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96"><rect width="96" height="96" fill="#fff"/><circle cx="64" cy="24" r="5.2"/><circle cx="34" cy="78" r="3.3"/><circle cx="18" cy="47" r="3.3"/></mask><linearGradient id="wg" gradientUnits="userSpaceOnUse" x1="116" y1="24" x2="0" y2="76"><stop offset="0" stop-color="#ffbe6b"/><stop offset=".42" stop-color="#f4722f"/><stop offset="1" stop-color="#b0380b"/></linearGradient><linearGradient id="ng" gradientUnits="userSpaceOnUse" x1="241" y1="16" x2="227" y2="30"><stop offset="0" stop-color="#ffbe6b"/><stop offset=".42" stop-color="#f4722f"/><stop offset="1" stop-color="#b0380b"/></linearGradient>
+<radialGradient id="glow1" cx="210" cy="120" r="560" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#f4722f" stop-opacity=".30"/><stop offset="1" stop-color="#f4722f" stop-opacity="0"/></radialGradient>
+<radialGradient id="glow2" cx="1080" cy="600" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b0380b" stop-opacity=".38"/><stop offset="1" stop-color="#b0380b" stop-opacity="0"/></radialGradient>
+<linearGradient id="head" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffbe6b"/><stop offset=".5" stop-color="#f4722f"/><stop offset="1" stop-color="#d9501a"/></linearGradient>
+<linearGradient id="branch" gradientUnits="userSpaceOnUse" x1="1130" y1="150" x2="1050" y2="470"><stop offset="0" stop-color="#ffbe6b"/><stop offset=".5" stop-color="#f4722f"/><stop offset="1" stop-color="#b0380b"/></linearGradient>
+</defs>
+<rect width="1200" height="630" fill="#0e0b0a"/>
+<rect width="1200" height="630" fill="url(#glow1)"/>
+<rect width="1200" height="630" fill="url(#glow2)"/>
+<g fill="none" stroke-linecap="round" stroke-width="7">
+  <path d="M1040 -20V650" stroke="#33281f"/>
+  <path d="M1040 110C1040 170 1120 160 1120 230V350C1120 420 1040 410 1040 480" stroke="url(#branch)"/>
+</g>
+<g stroke-width="7">
+  <circle cx="1040" cy="70" r="13" fill="#0e0b0a" stroke="#4a3a2e"/>
+  <circle cx="1040" cy="290" r="13" fill="#0e0b0a" stroke="#4a3a2e"/>
+  <circle cx="1040" cy="560" r="13" fill="#0e0b0a" stroke="#4a3a2e"/>
+  <circle cx="1120" cy="230" r="13" fill="#0e0b0a" stroke="#ff9d57"/>
+  <circle cx="1120" cy="350" r="13" fill="#0e0b0a" stroke="#f4722f"/>
+</g>
+<g transform="translate(70 62) scale(.84)"><g mask="url(#rh)"><g fill="none" stroke="url(#rg)" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"><path d="M34 78V42C34 30 40 24 50.5 24"/><path d="M18 47H48"/></g><path d="M77.50 24.00L70.75 35.69L57.25 35.69L50.50 24.00L57.25 12.31L70.75 12.31Z" fill="url(#rg)" stroke="url(#rg)" stroke-width="3" stroke-linejoin="round"/></g><g transform="translate(100 0)" fill="none" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><g stroke="url(#wg)"><path d="M10 72V36C10 28.5 14 24 22 24"/><path d="M2 41H21"/><path d="M42 56H74A16 16 0 1 0 69.31 67.31"/><path d="M94 72V40"/><path d="M94 55C94 45.5 101 40 112 40"/></g><g stroke="#f6efe6"><circle cx="146" cy="56" r="16"/><path d="M162 40V72"/><path d="M182 24V72"/><circle cx="198" cy="56" r="16"/><path d="M234 40V72"/><circle cx="270" cy="56" r="16"/><path d="M286 24V72"/><circle cx="322" cy="56" r="16"/></g><path d="M240.60 23.00L237.30 28.72L230.70 28.72L227.40 23.00L230.70 17.28L237.30 17.28Z" fill="url(#ng)" stroke="url(#ng)" stroke-width="2" stroke-linejoin="round"/></g></g>
+<g font-family="Adwaita Sans, Inter, 'Liberation Sans', Arial, sans-serif" font-weight="800">
+  <text x="78" y="300" font-size="86" letter-spacing="-3.4" fill="#f6efe6">Everything git does.</text>
+  <text x="78" y="398" font-size="86" letter-spacing="-3.4" fill="url(#head)">Rebuilt in Rust.</text>
+</g>
+<g font-family="Adwaita Sans, Inter, 'Liberation Sans', Arial, sans-serif">
+  <text x="80" y="458" font-size="29" fill="#cfc2b4">A drop-in replacement for the git command line.</text>
+  <g font-size="20" font-weight="600" fill="#f6efe6" text-anchor="middle">
+    <rect x="80" y="496" width="170" height="44" rx="22" fill="#191513" stroke="#3b322c" stroke-width="1.5"/><text x="165" y="525">MIT licensed</text>
+    <rect x="264" y="496" width="156" height="44" rx="22" fill="#191513" stroke="#3b322c" stroke-width="1.5"/><text x="342" y="525">Clean-room</text>
+    <rect x="434" y="496" width="164" height="44" rx="22" fill="#191513" stroke="#3b322c" stroke-width="1.5"/><text x="516" y="525">Memory-safe</text>
+    <rect x="612" y="496" width="206" height="44" rx="22" fill="#191513" stroke="#3b322c" stroke-width="1.5"/><text x="715" y="525">Client and server</text>
+  </g>
+  <text x="80" y="590" font-size="19" fill="#9c8e80">An independent project. Not the official Git, and not affiliated with the Git project.</text>
+</g>
+</svg>

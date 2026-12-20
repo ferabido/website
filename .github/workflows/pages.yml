@@ -1,0 +1,55 @@
+# SPDX-License-Identifier: MIT
+#
+# Builds the website and deploys it to GitHub Pages (ferabido.org).
+#
+# The page is generated from the latest main of ferabido/ferabido, so it is
+# rebuilt every night as well: new conformance numbers and docs show up
+# without a change here. Pushes and the nightly run deploy only when the
+# repository variable SITE_PUBLISH is "true"; a manual run always does.
+# --release fails while the page still holds placeholder benchmark numbers,
+# an incomplete legal notice or an unconfirmed claim (see README.md).
+name: pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 4 * * *" # nightly, 04:41 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || vars.SITE_PUBLISH == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: ferabido/ferabido
+          path: ferabido
+      - uses: actions/configure-pages@v5
+      - name: Build the site
+        run: python3 build.py --release --source ferabido --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

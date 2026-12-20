@@ -1,0 +1,21 @@
+{
+  "repo_url": "https://github.com/ferabido/ferabido",
+  "conformance_url": "https://github.com/ferabido/conformance",
+  "site_url": "https://ferabido.org/",
+  "project_started": "2026-11-12",
+  "imprint": {
+    "operator": "Florian Mätschke",
+    "represented_by": "",
+    "care_of": "",
+    "street": "",
+    "city": "",
+    "country": "Germany",
+    "email": "legal@ferabido.org",
+    "register": "",
+    "vat_id": ""
+  },
+  "claims": {
+    "security_reporting": true
+  },
+  "website_repo_url": "https://github.com/ferabido/website"
+}
