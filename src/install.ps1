@@ -96,3 +96,6 @@ if (Test-Path (Join-Path $dir 'git.exe')) {
 }
 Write-Host ''
 Write-Host 'Open a new terminal to use ferabido.'
+# Run through `irm | iex`, the script must not `exit` (that would close the
+# shell); the exit code of the probes above must not be its result either.
+$global:LASTEXITCODE = 0
