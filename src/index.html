@@ -78,10 +78,16 @@
 
       <div class="install" data-tabs>
         <div class="tablist" role="tablist" aria-label="Install">
-          <button class="tab" role="tab" id="i1-tab-build" aria-controls="i1-panel-build" aria-selected="true" tabindex="0">Build from source</button>
+          <button class="tab" role="tab" id="i1-tab-dl" aria-controls="i1-panel-dl" aria-selected="true" tabindex="0">Download</button>
+          <button class="tab" role="tab" id="i1-tab-build" aria-controls="i1-panel-build" aria-selected="false" tabindex="-1">Build from source</button>
           <button class="tab" role="tab" id="i1-tab-git" aria-controls="i1-panel-git" aria-selected="false" tabindex="-1">Use it as git</button>
         </div>
-        <div class="tabpanel" role="tabpanel" id="i1-panel-build" aria-labelledby="i1-tab-build">
+        <div class="tabpanel" role="tabpanel" id="i1-panel-dl" aria-labelledby="i1-tab-dl">
+          <pre class="cmdline" data-copy><code><span class="p">$</span> url={{repo_url}}/releases/latest/download
+<span class="p">$</span> curl -L $url/ferabido-x86_64-unknown-linux-gnu.tar.gz | tar xz
+<span class="p">$</span> ./ferabido-x86_64-unknown-linux-gnu/ferabido --version</code></pre>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="i1-panel-build" aria-labelledby="i1-tab-build" hidden>
           <pre class="cmdline" data-copy><code><span class="p">$</span> git clone {{repo_url}}
 <span class="p">$</span> cd ferabido &amp;&amp; cargo build --release
 <span class="p">$</span> ./target/release/ferabido --version</code></pre>
@@ -97,7 +103,7 @@
         <a class="btn btn-primary btn-lg" href="#drop-in">See what works</a>
         <a class="btn btn-ghost btn-lg" href="{{repo_url}}" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="fine">Needs a Rust toolchain (1.88 or newer). Linux is fully verified; Windows and macOS are being verified.</p>
+      <p class="fine">Prebuilt for Linux, macOS and Windows (<a href="#install">all downloads</a>), or build it with Rust 1.88 or newer. Linux is fully verified; Windows and macOS are being verified.</p>
     </div>
 
     <div class="hero-stage">
@@ -535,14 +541,29 @@ ferabido is an independent reimplementation, not the official git.</span>
 <section class="section cta" id="install">
   <div class="wrap narrow center">
     <h2>Try it on the repository you have open right now.</h2>
-    <p class="section-lead">Build Ferabido, run it next to git in the same checkout and compare. Nothing is converted, so you can switch back at any time.</p>
+    <p class="section-lead">Download Ferabido, run it next to git in the same checkout and compare. Nothing is converted, so you can switch back at any time.</p>
+    <ul class="downloads" aria-label="Downloads of the latest release">
+      <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-x86_64-unknown-linux-gnu.tar.gz"><b>Linux</b><span>x86_64 · .tar.gz</span></a></li>
+      <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-aarch64-unknown-linux-gnu.tar.gz"><b>Linux</b><span>ARM64 · .tar.gz</span></a></li>
+      <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-aarch64-apple-darwin.tar.gz"><b>macOS</b><span>Apple silicon · .tar.gz</span></a></li>
+      <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-x86_64-apple-darwin.tar.gz"><b>macOS</b><span>Intel · .tar.gz</span></a></li>
+      <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-x86_64-pc-windows-msvc.zip"><b>Windows</b><span>x86_64 · .zip</span></a></li>
+    </ul>
+    <p class="fine downloads-note">Latest release, version {{version}}. <a href="{{repo_url}}/releases/latest" rel="noopener">Release notes and checksums</a> · <a href="{{repo_url}}/releases" rel="noopener">all releases</a>. Linux binaries need glibc 2.35 or newer. On macOS, unsigned binaries need <code>xattr -d com.apple.quarantine ferabido</code> once.</p>
     <div class="install" data-tabs>
       <div class="tablist" role="tablist" aria-label="Install">
-        <button class="tab" role="tab" id="i2-tab-build" aria-controls="i2-panel-build" aria-selected="true" tabindex="0">Build from source</button>
+        <button class="tab" role="tab" id="i2-tab-dl" aria-controls="i2-panel-dl" aria-selected="true" tabindex="0">Install</button>
+        <button class="tab" role="tab" id="i2-tab-build" aria-controls="i2-panel-build" aria-selected="false" tabindex="-1">Build from source</button>
         <button class="tab" role="tab" id="i2-tab-git" aria-controls="i2-panel-git" aria-selected="false" tabindex="-1">Use it as git</button>
         <button class="tab" role="tab" id="i2-tab-server" aria-controls="i2-panel-server" aria-selected="false" tabindex="-1">On a server</button>
       </div>
-      <div class="tabpanel" role="tabpanel" id="i2-panel-build" aria-labelledby="i2-tab-build">
+      <div class="tabpanel" role="tabpanel" id="i2-panel-dl" aria-labelledby="i2-tab-dl">
+        <pre class="cmdline" data-copy><code><span class="p">$</span> url={{repo_url}}/releases/latest/download
+<span class="p">$</span> curl -L $url/ferabido-x86_64-unknown-linux-gnu.tar.gz | tar xz
+<span class="p">$</span> install -Dm755 ferabido-x86_64-unknown-linux-gnu/ferabido ~/.local/bin/ferabido
+<span class="p">$</span> ln -sf ferabido ~/.local/bin/fer   <span class="c"># the short name</span></code></pre>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="i2-panel-build" aria-labelledby="i2-tab-build" hidden>
         <pre class="cmdline" data-copy><code><span class="p">$</span> git clone {{repo_url}}
 <span class="p">$</span> cd ferabido &amp;&amp; cargo build --release
 <span class="p">$</span> ./target/release/ferabido --version</code></pre>
@@ -559,7 +580,7 @@ ferabido is an independent reimplementation, not the official git.</span>
       </div>
     </div>
     <div class="hero-actions center">
-      <a class="btn btn-primary btn-lg" href="{{repo_url}}" rel="noopener">Get the source on GitHub <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-primary btn-lg" href="{{repo_url}}/releases/latest" rel="noopener">Latest release on GitHub <span aria-hidden="true">↗</span></a>
       <a class="btn btn-ghost btn-lg" href="{{repo_url}}/issues" rel="noopener">Report an issue</a>
     </div>
   </div>
