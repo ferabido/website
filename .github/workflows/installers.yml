@@ -80,6 +80,8 @@ jobs:
         run: |
           $f = "$env:BIN\ferabido.exe"
           if (-not ((& $f setup -h) -match 'credential-manager')) { Write-Host 'release has no setup --credential-manager'; exit 0 }
+          # Outside the checkout: its .git/config sends the workflow's token.
+          Set-Location $env:RUNNER_TEMP
           $env:GIT_CONFIG_NOSYSTEM = '1'
           $env:GIT_CONFIG_GLOBAL = "$env:RUNNER_TEMP\gitconfig"
           $env:LOCALAPPDATA = "$env:RUNNER_TEMP\appdata"
