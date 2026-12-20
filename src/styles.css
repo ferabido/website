@@ -824,12 +824,20 @@ table.data code { color: var(--ink); }
 .downloads-note { margin: 14px auto 0; max-width: 820px; }
 
 /* install: system picker, one-liner, downloads of that system */
-.os-pick { text-align: left; margin-top: 28px; }
-.os-pick .tabpanel { padding-bottom: 6px; }
-.os-step { margin: 16px 18px 8px; color: var(--muted); font-size: .95rem; }
-.os-pick .cmdline { margin: 0 12px; }
-.os-pick .downloads { justify-content: flex-start; margin: 0 12px; }
-.os-pick .downloads-note { text-align: left; margin: 12px 18px 10px; }
-.as-git { text-align: left; margin: 28px auto 0; max-width: 720px; }
-.as-git h3 { margin: 0 0 6px; font-size: 1.1rem; }
-.as-git p { color: var(--muted); margin: 0 0 12px; }
+.cta .os-pick { max-width: 760px; margin-top: 34px; text-align: left; }
+.os-pick .tabpanel { padding: 20px 22px 22px; }
+.os-step { margin: 0 0 10px; color: var(--ink-2); font-size: 15px; }
+.os-step + .cmdline, .os-pick .tabpanel > .cmdline { margin: 0 0 22px; border: 1px solid var(--line); border-radius: 10px; background: #0c0908; }
+.os-pick .downloads { margin: 0; max-width: none; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.os-pick .downloads-note { margin: 14px 0 0; max-width: none; text-align: left; }
+.as-git {
+  max-width: 760px; margin: 18px auto 0; padding: 20px 22px 22px; text-align: left;
+  border: 1px solid var(--line-2); border-radius: 14px; background: #110d0c;
+}
+.as-git h3 { margin: 0 0 6px; font-size: 17px; }
+.as-git p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; }
+.as-git .cmdline { margin: 0; border: 1px solid var(--line); border-radius: 10px; background: #0c0908; }
+.cta .as-git + .downloads-note { margin-top: 18px; }
+@media (max-width: 640px) {
+  .os-pick .tabpanel, .as-git { padding: 16px; }
+}

@@ -834,6 +834,7 @@ def build(out: Path, release: bool, bench_path: Path) -> int:
         shutil.copy2(SRC / name, out / name)
     shutil.copytree(SRC / "assets", out / "assets")
     doc_pages = build_docs(out, values, site, release)
+    bust_cache(out)
     (out / ".nojekyll").write_text("")
     (out / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\nSitemap: {site['site_url']}sitemap.xml\n" if release else "User-agent: *\nDisallow: /\n"
@@ -855,6 +856,25 @@ def build(out: Path, release: bool, bench_path: Path) -> int:
         for p in problems:
             print(f"  - {p}", file=sys.stderr)
     return 0
+
+
+def bust_cache(out: Path) -> None:
+    """Links to styles.css and app.js carry a hash of their content
+    (`styles.css?v=1a2b3c4d`): GitHub Pages lets browsers cache them for ten
+    minutes, and new HTML with the old stylesheet looks broken."""
+    import hashlib
+    import re
+
+    tags = {
+        name: hashlib.sha256((out / name).read_bytes()).hexdigest()[:10]
+        for name in ("styles.css", "app.js")
+    }
+    pattern = re.compile(r'((?:href|src)="(?:[./]*)?(styles\.css|app\.js))"')
+    for page in out.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        new = pattern.sub(lambda m: f'{m.group(1)}?v={tags[m.group(2)]}"', text)
+        if new != text:
+            page.write_text(new, encoding="utf-8")
 
 
 def main() -> int:
