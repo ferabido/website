@@ -242,6 +242,7 @@ SCENARIOS = {
     "commit": ("git commit", "1,000 staged files"),
     "checkout-switch": ("git checkout", "switch between two releases"),
     "fetch-noop": ("git fetch", "nothing new on the remote"),
+    "pull-ff": ("git pull", "one step behind, fast-forward"),
     "clone-local": ("git clone", "local clone"),
     "checkout-full": ("git checkout -f", "fresh work tree"),
     "log-oneline": ("git log --oneline", "the whole history"),
@@ -258,16 +259,21 @@ SCENARIOS = {
     "gc": ("git gc", "full garbage collection"),
 }
 GROUPS = [
-    ("Everyday", ["status-clean", "status-dirty", "add-A", "commit", "checkout-switch", "fetch-noop", "clone-local", "checkout-full"]),
+    ("Everyday", ["status-clean", "status-dirty", "add-A", "commit", "checkout-switch", "fetch-noop", "pull-ff", "clone-local", "checkout-full"]),
     ("History and search", ["log-oneline", "log-p-200", "log-L", "blame", "diff-stat", "grep", "rev-list-objects", "cat-file-batch-check"]),
     ("Packs and maintenance", ["index-pack", "pack-objects", "repack-ad", "gc"]),
 ]
+# The repositories of bench/repos.tsv, in the order of the page; the page shows
+# those the result has (gitea only in results before the move to GitHub).
 REPOS = [
     ("linux", "Linux kernel", "torvalds/linux"),
     ("git", "Git", "git/git"),
+    ("nixpkgs", "nixpkgs", "NixOS/nixpkgs"),
+    ("homebrew-core", "Homebrew", "Homebrew/homebrew-core"),
+    ("winget-pkgs", "winget", "microsoft/winget-pkgs"),
     ("gitea", "Gitea", "go-gitea/gitea"),
 ]
-HERO_CANDIDATES = ["status-clean", "fetch-noop", "clone-local", "log-p-200", "commit", "checkout-switch", "grep", "add-A", "diff-stat"]
+HERO_CANDIDATES = ["status-clean", "fetch-noop", "pull-ff", "clone-local", "log-p-200", "commit", "checkout-switch", "grep", "add-A", "diff-stat"]
 
 
 def fmt_time(s: float) -> str:
@@ -518,6 +524,19 @@ def bench_texts(b: Bench, site: dict, reference: str) -> dict:
             f'Ferabido <a href="{esc(repo_url)}/commit/{esc(commit)}"><code>{esc(commit[:12])}</code></a>' if commit else "Ferabido"
         )
         cpu = m.get("cpu") or "unknown CPU"
+        on_github = bool(d.get("machines"))
+        where = (
+            f"GitHub-hosted runners ({esc(cpu)}, {esc(m.get('cpus') or '?')} CPUs, Linux {esc(m.get('kernel') or '?')}), "
+            "one runner per repository and scenario group, git and Ferabido always on the same one"
+            if on_github
+            else f"{esc(cpu)} ({esc(m.get('cpus') or '?')} CPUs, Linux {esc(m.get('kernel') or '?')})"
+        )
+        reproduce = (
+            f'The <a href="{esc(repo_url)}/actions/workflows/run-benchmark.yml">Run benchmark</a> workflow produced it; '
+            f'the suite is <a href="{esc(repo_url)}/tree/main/bench"><code>bench/</code></a>. '
+            if on_github
+            else f'Reproduce it with <a href="{esc(repo_url)}/tree/main/bench"><code>bench/run.sh</code></a>. '
+        )
         summary = (
             f"Ferabido is faster than git in <strong>{wins} of {total}</strong> measurements"
             + (f" and uses no more memory in <strong>{mem_ok} of {mem_total}</strong>" if mem_total else "")
@@ -525,13 +544,13 @@ def bench_texts(b: Bench, site: dict, reference: str) -> dict:
         )
         foot = (
             f"Measured {esc(when)} with {commit_html} against the reference git {esc(reference)} on "
-            f"{esc(cpu)} ({esc(m.get('cpus') or '?')} CPUs, Linux {esc(m.get('kernel') or '?')}). "
+            f"{where}. "
             f"{esc((d.get('tools') or {}).get('hyperfine') or 'hyperfine')}, warm cache, "
             f"{esc((d.get('settings') or {}).get('runs') or 10)} runs after "
             f"{esc((d.get('settings') or {}).get('warmup') or 2)} warm-ups (fewer for runs over a minute), wall-clock medians; "
             "peak memory from <code>/usr/bin/time -v</code>. Both tools run in the same isolated environment. "
-            f'Reproduce it with <a href="{esc(repo_url)}/tree/main/bench"><code>bench/run.sh</code></a>. '
-            "Your numbers will differ with hardware, file system and repository."
+            + reproduce
+            + "Your numbers will differ with hardware, file system and repository."
         )
         if wins == total:
             faq = (
@@ -544,7 +563,11 @@ def bench_texts(b: Bench, site: dict, reference: str) -> dict:
                 "page lists them. Ferabido was built for correctness first. The goal is to be faster than git in every "
                 "scenario without using more memory."
             )
-    return {"bench_badge": badge, "bench_summary": summary, "bench_foot": foot, "faq_speed": faq}
+    prose = {"linux": "the Linux kernel", "git": "Git itself", "homebrew-core": "Homebrew's formulae",
+             "winget-pkgs": "winget's package manifests"}
+    labels = [prose.get(key, label) for key, label, _ in b.repos] or ["Git itself"]
+    bench_repos = labels[0] if len(labels) == 1 else ", ".join(labels[:-1]) + " and " + labels[-1]
+    return {"bench_badge": badge, "bench_summary": summary, "bench_foot": foot, "faq_speed": faq, "bench_repos": bench_repos}
 
 
 # ------------------------------------------------------------------ page

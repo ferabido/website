@@ -37,6 +37,17 @@ jobs:
           ref: ${{ vars.FERABIDO_REF || 'main' }}
           path: ferabido
       - uses: actions/configure-pages@v5
+      - name: Latest benchmark result
+        # Written by the Run benchmark workflow of ferabido/ferabido; until the
+        # first run there, data/bench.json of this repository stays.
+        run: |
+          url=https://raw.githubusercontent.com/ferabido/ferabido/bench-results/latest.json
+          if curl -fsSL "$url" -o bench-latest.json && jq -e '.scenarios | length > 0' bench-latest.json >/dev/null; then
+            mv bench-latest.json data/bench.json
+            echo "benchmark: $(jq -r '.finished' data/bench.json) from bench-results"
+          else
+            echo "benchmark: no bench-results yet, keeping data/bench.json"
+          fi
       - name: Build the site
         run: python3 build.py --release --source ferabido --out _site
       - uses: actions/upload-pages-artifact@v3

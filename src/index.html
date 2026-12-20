@@ -156,7 +156,7 @@
 <span class="o">{{version_line}}
 ferabido is an independent reimplementation, not the official git.</span>
 
-<span class="p">$</span> ln -sf ferabido ~/.local/bin/git   <span class="c"># answer to the name git</span>
+<span class="p">$</span> ferabido setup --as-git          <span class="c"># answer to the name git</span>
 <span class="p">$</span> git clone git@github.com:you/project.git
 <span class="p">$</span> git switch -c topic
 <span class="p">$</span> git commit -am "Same commands, same repository"
@@ -200,7 +200,7 @@ ferabido is an independent reimplementation, not the official git.</span>
   <div class="wrap">
     <p class="eyebrow">Benchmarks</p>
     <h2>Measured against git, on real repositories. {{bench_badge}}</h2>
-    <p class="section-lead">The same operations, timed for Ferabido and for the reference git {{reference}} on the Linux kernel, Git itself and Gitea. {{bench_summary}}</p>
+    <p class="section-lead">The same operations, timed for Ferabido and for the reference git {{reference}} on {{bench_repos}}. {{bench_summary}}</p>
 
     <div class="bench card" data-metric="time">
       <div class="bench-controls">
@@ -568,6 +568,7 @@ ferabido is an independent reimplementation, not the official git.</span>
         <p class="os-step">Or download the archive:</p>
         <ul class="downloads">
           <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-x86_64-pc-windows-msvc.zip"><b>x86_64</b><span>Windows 10 and 11 · .zip</span></a></li>
+          <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-aarch64-pc-windows-msvc.zip"><b>ARM64</b><span>Windows 11 on ARM · .zip</span></a></li>
         </ul>
         <p class="fine downloads-note">Signing in to GitHub and other hosts keeps working through the Git Credential Manager of Git for Windows. Hooks and shell aliases need Git for Windows installed.</p>
       </div>
