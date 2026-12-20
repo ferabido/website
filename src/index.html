@@ -27,9 +27,6 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<div class="notice-bar" role="note">
-  <p><strong>Independent project.</strong> Ferabido is not the official Git™ and is not affiliated with or endorsed by the Git project. <a href="#notice">Read the notice</a></p>
-</div>
 {{draft_banner}}
 
 <header class="nav">
@@ -76,26 +73,22 @@
       <h1>Everything git does. <span class="grad">Rebuilt in Rust.</span></h1>
       <p class="lead">Ferabido is a drop-in replacement for the <code>git</code> command line, written from scratch in Rust. Same repositories, same wire protocol, same commands and output. Memory-safe, MIT licensed and built in a clean room.</p>
 
-      <div class="install" data-tabs>
+      <div class="install" data-tabs data-os-select>
         <div class="tablist" role="tablist" aria-label="Install">
-          <button class="tab" role="tab" id="i1-tab-dl" aria-controls="i1-panel-dl" aria-selected="true" tabindex="0">Download</button>
+          <button class="tab" role="tab" id="i1-tab-unix" data-os="linux macos" aria-controls="i1-panel-unix" aria-selected="true" tabindex="0">Linux &amp; macOS</button>
+          <button class="tab" role="tab" id="i1-tab-win" data-os="windows" aria-controls="i1-panel-win" aria-selected="false" tabindex="-1">Windows</button>
           <button class="tab" role="tab" id="i1-tab-build" aria-controls="i1-panel-build" aria-selected="false" tabindex="-1">Build from source</button>
-          <button class="tab" role="tab" id="i1-tab-git" aria-controls="i1-panel-git" aria-selected="false" tabindex="-1">Use it as git</button>
         </div>
-        <div class="tabpanel" role="tabpanel" id="i1-panel-dl" aria-labelledby="i1-tab-dl">
-          <pre class="cmdline" data-copy><code><span class="p">$</span> url={{repo_url}}/releases/latest/download
-<span class="p">$</span> curl -L $url/ferabido-x86_64-unknown-linux-gnu.tar.gz | tar xz
-<span class="p">$</span> ./ferabido-x86_64-unknown-linux-gnu/ferabido --version</code></pre>
+        <div class="tabpanel" role="tabpanel" id="i1-panel-unix" aria-labelledby="i1-tab-unix">
+          <pre class="cmdline" data-copy><code><span class="p">$</span> curl -fsSL https://ferabido.org/install.sh | sh</code></pre>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="i1-panel-win" aria-labelledby="i1-tab-win" hidden>
+          <pre class="cmdline" data-copy><code><span class="p">PS&gt;</span> irm https://ferabido.org/install.ps1 | iex</code></pre>
         </div>
         <div class="tabpanel" role="tabpanel" id="i1-panel-build" aria-labelledby="i1-tab-build" hidden>
           <pre class="cmdline" data-copy><code><span class="p">$</span> git clone {{repo_url}}
 <span class="p">$</span> cd ferabido &amp;&amp; cargo build --release
 <span class="p">$</span> ./target/release/ferabido --version</code></pre>
-        </div>
-        <div class="tabpanel" role="tabpanel" id="i1-panel-git" aria-labelledby="i1-tab-git" hidden>
-          <pre class="cmdline" data-copy><code><span class="p">$</span> install -Dm755 target/release/ferabido ~/.local/bin/ferabido
-<span class="p">$</span> ln -sf ferabido ~/.local/bin/git
-<span class="p">$</span> git --version   <span class="c"># {{version_line}}</span></code></pre>
         </div>
       </div>
 
@@ -103,7 +96,7 @@
         <a class="btn btn-primary btn-lg" href="#drop-in">See what works</a>
         <a class="btn btn-ghost btn-lg" href="{{repo_url}}" rel="noopener">View on GitHub <span aria-hidden="true">↗</span></a>
       </div>
-      <p class="fine">Prebuilt for Linux, macOS and Windows (<a href="#install">all downloads</a>), or build it with Rust 1.88 or newer. Linux is fully verified; Windows and macOS are being verified.</p>
+      <p class="fine">The installer asks whether Ferabido should be your <code>git</code>; that can be undone at any time. <a href="#install">Downloads for each system</a>, or build it with Rust 1.88 or newer. Linux is fully verified; Windows and macOS are being verified.</p>
     </div>
 
     <div class="hero-stage">
@@ -542,43 +535,57 @@ ferabido is an independent reimplementation, not the official git.</span>
   <div class="wrap narrow center">
     <h2>Try it on the repository you have open right now.</h2>
     <p class="section-lead">Download Ferabido, run it next to git in the same checkout and compare. Nothing is converted, so you can switch back at any time.</p>
-    <ul class="downloads" aria-label="Downloads of the latest release">
-      <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-x86_64-unknown-linux-gnu.tar.gz"><b>Linux</b><span>x86_64 · .tar.gz</span></a></li>
-      <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-aarch64-unknown-linux-gnu.tar.gz"><b>Linux</b><span>ARM64 · .tar.gz</span></a></li>
-      <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-aarch64-apple-darwin.tar.gz"><b>macOS</b><span>Apple silicon · .tar.gz</span></a></li>
-      <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-x86_64-apple-darwin.tar.gz"><b>macOS</b><span>Intel · .tar.gz</span></a></li>
-      <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-x86_64-pc-windows-msvc.zip"><b>Windows</b><span>x86_64 · .zip</span></a></li>
-    </ul>
-    <p class="fine downloads-note">Latest release, version {{version}}. <a href="{{repo_url}}/releases/latest" rel="noopener">Release notes and checksums</a> · <a href="{{repo_url}}/releases" rel="noopener">all releases</a>. Linux binaries need glibc 2.35 or newer. On macOS, unsigned binaries need <code>xattr -d com.apple.quarantine ferabido</code> once.</p>
-    <div class="install" data-tabs>
-      <div class="tablist" role="tablist" aria-label="Install">
-        <button class="tab" role="tab" id="i2-tab-dl" aria-controls="i2-panel-dl" aria-selected="true" tabindex="0">Install</button>
+    <div class="install os-pick" data-tabs data-os-select>
+      <div class="tablist" role="tablist" aria-label="Your system">
+        <button class="tab" role="tab" id="i2-tab-linux" data-os="linux" aria-controls="i2-panel-linux" aria-selected="true" tabindex="0">Linux</button>
+        <button class="tab" role="tab" id="i2-tab-mac" data-os="macos" aria-controls="i2-panel-mac" aria-selected="false" tabindex="-1">macOS</button>
+        <button class="tab" role="tab" id="i2-tab-win" data-os="windows" aria-controls="i2-panel-win" aria-selected="false" tabindex="-1">Windows</button>
         <button class="tab" role="tab" id="i2-tab-build" aria-controls="i2-panel-build" aria-selected="false" tabindex="-1">Build from source</button>
-        <button class="tab" role="tab" id="i2-tab-git" aria-controls="i2-panel-git" aria-selected="false" tabindex="-1">Use it as git</button>
-        <button class="tab" role="tab" id="i2-tab-server" aria-controls="i2-panel-server" aria-selected="false" tabindex="-1">On a server</button>
       </div>
-      <div class="tabpanel" role="tabpanel" id="i2-panel-dl" aria-labelledby="i2-tab-dl">
-        <pre class="cmdline" data-copy><code><span class="p">$</span> url={{repo_url}}/releases/latest/download
-<span class="p">$</span> curl -L $url/ferabido-x86_64-unknown-linux-gnu.tar.gz | tar xz
-<span class="p">$</span> install -Dm755 ferabido-x86_64-unknown-linux-gnu/ferabido ~/.local/bin/ferabido
-<span class="p">$</span> ln -sf ferabido ~/.local/bin/fer   <span class="c"># the short name</span></code></pre>
+      <div class="tabpanel" role="tabpanel" id="i2-panel-linux" aria-labelledby="i2-tab-linux">
+        <p class="os-step">Install with one line, into <code>~/.local/bin</code>:</p>
+        <pre class="cmdline" data-copy><code><span class="p">$</span> curl -fsSL https://ferabido.org/install.sh | sh</code></pre>
+        <p class="os-step">Or download the archive:</p>
+        <ul class="downloads">
+          <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-x86_64-unknown-linux-gnu.tar.gz"><b>x86_64</b><span>Intel and AMD · .tar.gz</span></a></li>
+          <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-aarch64-unknown-linux-gnu.tar.gz"><b>ARM64</b><span>aarch64 · .tar.gz</span></a></li>
+        </ul>
+        <p class="fine downloads-note">Needs glibc 2.34 or newer (Ubuntu 22.04, Debian 12, Fedora 35 and later).</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="i2-panel-mac" aria-labelledby="i2-tab-mac" hidden>
+        <p class="os-step">Install with one line, into <code>~/.local/bin</code>:</p>
+        <pre class="cmdline" data-copy><code><span class="p">$</span> curl -fsSL https://ferabido.org/install.sh | sh</code></pre>
+        <p class="os-step">Or download the archive:</p>
+        <ul class="downloads">
+          <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-aarch64-apple-darwin.tar.gz"><b>Apple silicon</b><span>M1 and later · .tar.gz</span></a></li>
+          <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-x86_64-apple-darwin.tar.gz"><b>Intel</b><span>x86_64 · .tar.gz</span></a></li>
+        </ul>
+        <p class="fine downloads-note">The binaries are not signed yet: after a manual download run <code>xattr -d com.apple.quarantine ferabido</code> once (the installer does that for you).</p>
+      </div>
+      <div class="tabpanel" role="tabpanel" id="i2-panel-win" aria-labelledby="i2-tab-win" hidden>
+        <p class="os-step">Install with one line in PowerShell, into <code>%LOCALAPPDATA%\Programs\Ferabido</code>:</p>
+        <pre class="cmdline" data-copy><code><span class="p">PS&gt;</span> irm https://ferabido.org/install.ps1 | iex</code></pre>
+        <p class="os-step">Or download the archive:</p>
+        <ul class="downloads">
+          <li><a class="dl" href="{{repo_url}}/releases/latest/download/ferabido-x86_64-pc-windows-msvc.zip"><b>x86_64</b><span>Windows 10 and 11 · .zip</span></a></li>
+        </ul>
+        <p class="fine downloads-note">Signing in to GitHub and other hosts keeps working through the Git Credential Manager of Git for Windows. Hooks and shell aliases need Git for Windows installed.</p>
       </div>
       <div class="tabpanel" role="tabpanel" id="i2-panel-build" aria-labelledby="i2-tab-build" hidden>
         <pre class="cmdline" data-copy><code><span class="p">$</span> git clone {{repo_url}}
 <span class="p">$</span> cd ferabido &amp;&amp; cargo build --release
 <span class="p">$</span> ./target/release/ferabido --version</code></pre>
-      </div>
-      <div class="tabpanel" role="tabpanel" id="i2-panel-git" aria-labelledby="i2-tab-git" hidden>
-        <pre class="cmdline" data-copy><code><span class="p">$</span> install -Dm755 target/release/ferabido ~/.local/bin/ferabido
-<span class="p">$</span> ln -sf ferabido ~/.local/bin/git
-<span class="p">$</span> git --version   <span class="c"># {{version_line}}</span></code></pre>
-      </div>
-      <div class="tabpanel" role="tabpanel" id="i2-panel-server" aria-labelledby="i2-tab-server" hidden>
-        <pre class="cmdline" data-copy><code><span class="p">$</span> cd ~/.local/bin
-<span class="p">$</span> for c in $(ferabido --list-cmds=builtins); do ln -sf ferabido "git-$c"; done
-<span class="p">$</span> ferabido --install-shell-libs   <span class="c"># git-sh-setup for shell scripts</span></code></pre>
+        <p class="fine downloads-note">Needs Rust 1.88 or newer.</p>
       </div>
     </div>
+    <div class="as-git">
+      <h3>Use it as git, and back</h3>
+      <p>The installer asks whether Ferabido should answer as <code>git</code> (Enter means yes). It only adds links next to Ferabido; the git you have stays installed, and you can switch back at any time.</p>
+      <pre class="cmdline" data-copy><code><span class="p">$</span> ferabido setup --as-git          <span class="c"># use Ferabido as git</span>
+<span class="p">$</span> ferabido setup --status          <span class="c"># which git is in use</span>
+<span class="p">$</span> ferabido setup --as-git --undo   <span class="c"># back to your previous git</span></code></pre>
+    </div>
+    <p class="fine downloads-note">Latest release, version {{version}}. <a href="{{repo_url}}/releases/latest" rel="noopener">Release notes and checksums</a> · <a href="{{repo_url}}/releases" rel="noopener">all releases</a> · <a href="docs/as-git.html">Using Ferabido as git</a>.</p>
     <div class="hero-actions center">
       <a class="btn btn-primary btn-lg" href="{{repo_url}}/releases/latest" rel="noopener">Latest release on GitHub <span aria-hidden="true">↗</span></a>
       <a class="btn btn-ghost btn-lg" href="{{repo_url}}/issues" rel="noopener">Report an issue</a>

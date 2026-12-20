@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: MIT
+# Runs the one-line installers of the website (src/install.sh, src/install.ps1)
+# for real against the latest release, on each system they serve.
+name: Installers
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/install.sh", "src/install.ps1", ".github/workflows/installers.yml"]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 5 * * 1"   # weekly: the latest release still installs
+
+permissions:
+  contents: read
+
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04-arm, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: install.sh
+        run: sh src/install.sh --as-git --dir "$RUNNER_TEMP/ferabido/bin"
+      - name: Check
+        run: |
+          bin="$RUNNER_TEMP/ferabido/bin"
+          "$bin/ferabido" --version
+          "$bin/fer" --version
+          if "$bin/ferabido" setup -h >/dev/null 2>&1; then
+            "$bin/git" --version | grep -q ferabido
+            "$bin/ferabido" setup --as-git --undo
+            test ! -e "$bin/git"
+          fi
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install.ps1
+        shell: pwsh
+        env:
+          FERABIDO_AS_GIT: "yes"
+          FERABIDO_INSTALL_DIR: ${{ runner.temp }}\ferabido\bin
+        run: ./src/install.ps1
+      - name: Check
+        shell: pwsh
+        env:
+          BIN: ${{ runner.temp }}\ferabido\bin
+        run: |
+          & "$env:BIN\ferabido.exe" --version
+          & "$env:BIN\fer.exe" --version
+          & "$env:BIN\ferabido.exe" setup -h *> $null
+          if ($LASTEXITCODE -eq 0) {
+            $v = & "$env:BIN\git.exe" --version
+            if ($v -notmatch 'ferabido') { throw "git.exe is not ferabido: $v" }
+            # The credential manager of Git for Windows through the link.
+            & "$env:BIN\git.exe" credential-manager --version
+            if ($LASTEXITCODE -ne 0) { throw 'credential-manager did not run' }
+            & "$env:BIN\ferabido.exe" setup --as-git --undo
+            if (Test-Path "$env:BIN\git.exe") { throw 'undo left git.exe' }
+          }
+          $global:LASTEXITCODE = 0

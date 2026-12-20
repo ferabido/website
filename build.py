@@ -830,7 +830,7 @@ def build(out: Path, release: bool, bench_path: Path) -> int:
     out.mkdir(parents=True)
     for page in ("index.html", "legal.html", "404.html"):
         (out / page).write_text(render_template(page, values), encoding="utf-8")
-    for name in ("styles.css", "app.js"):
+    for name in ("styles.css", "app.js", "install.sh", "install.ps1"):
         shutil.copy2(SRC / name, out / name)
     shutil.copytree(SRC / "assets", out / "assets")
     doc_pages = build_docs(out, values, site, release)

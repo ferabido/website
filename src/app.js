@@ -5,6 +5,13 @@
   "use strict";
   document.documentElement.classList.add("js");
 
+  function detectOs() {
+    var p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "") + " " + navigator.userAgent;
+    if (/win/i.test(p)) return "windows";
+    if (/mac|iphone|ipad/i.test(p)) return "macos";
+    return "linux";
+  }
+
   // ---- tabs (WAI-ARIA tabs pattern, arrow keys move focus and selection)
   document.querySelectorAll("[data-tabs]").forEach(function (root) {
     var tabs = Array.prototype.slice.call(root.querySelectorAll(':scope > .tablist > [role="tab"]'));
@@ -20,6 +27,14 @@
         }
       });
       if (focus) tab.focus();
+    }
+    // Install boxes open on the tab of the visitor's system.
+    if (root.hasAttribute("data-os-select")) {
+      var os = detectOs();
+      var mine = tabs.filter(function (t) {
+        return (t.getAttribute("data-os") || "").split(" ").indexOf(os) >= 0;
+      })[0];
+      if (mine) select(mine, false);
     }
     tabs.forEach(function (tab, i) {
       tab.addEventListener("click", function () { select(tab, false); });
@@ -50,7 +65,7 @@
       // Commands are copied without the prompt signs and without trailing comments, code as it is.
       var code = pre.querySelector("code").innerText;
       var text = raw ? code.replace(/\n$/, "") : code.split("\n").map(function (line) {
-        return line.replace(/^\$\s+/, "").replace(/\s+#\s.*$/, "");
+        return line.replace(/^(\$|PS>)\s+/, "").replace(/\s+#\s.*$/, "");
       }).join("\n").trim();
       navigator.clipboard.writeText(text).then(function () {
         btn.classList.add("done");

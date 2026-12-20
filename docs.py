@@ -36,6 +36,7 @@ GROUPS = [
     ("design", "Design decisions", "Why Ferabido is built the way it is: the architecture decision records."),
 ]
 ORDER_USE = [
+    "docs/as-git.md",
     "docs/modes/README.md",
     "docs/modes/correctness.md",
     "docs/modes/performance.md",
@@ -52,6 +53,7 @@ SHORT = {
     "docs/modes/correctness.md": "ferabido.correctness",
     "docs/modes/performance.md": "ferabido.performance",
     "docs/http-config.md": "HTTP configuration",
+    "docs/as-git.md": "Using Ferabido as git",
     "docs/gitea-command-inventory.md": "Gitea on Ferabido",
     "docs/library/README.md": "Overview",
     "docs/m2-deviations.md": "M2: known deviations",
@@ -60,6 +62,7 @@ SHORT = {
 # One line for the landing page where the first sentence of the document does not do.
 BLURB = {
     "docs/modes/README.md": "Two settings git does not have: stricter than git where git's own tests say it is wrong, and faster profiles.",
+    "docs/as-git.md": "ferabido setup --as-git makes it the git in PATH, and --undo takes it out again.",
     "docs/platforms.md": "Linux, Windows and macOS: what Ferabido does on each and what CI checks.",
     "docs/hooks.md": "How Ferabido finds and runs hooks, configured hooks and parallel jobs.",
     "docs/http-config.md": "Every http.* variable of git and whether Ferabido implements it.",
