@@ -489,6 +489,15 @@ def render_bench_losses(b: Bench) -> str:
     )
 
 
+def runner_cpus(d):
+    """The distinct CPU models of the runners, most used first."""
+    counts = {}
+    for m in d.get("machines") or [d.get("machine") or {}]:
+        cpu = " ".join((m.get("cpu") or "unknown CPU").replace("(R)", "").split())
+        counts[cpu] = counts.get(cpu, 0) + 1
+    return ", ".join(sorted(counts, key=lambda c: -counts[c]))
+
+
 def bench_texts(b: Bench, site: dict, reference: str) -> dict:
     wins, total = b.wins()
     mem_ok, mem_total = b.mem_ok()
@@ -526,7 +535,7 @@ def bench_texts(b: Bench, site: dict, reference: str) -> dict:
         cpu = m.get("cpu") or "unknown CPU"
         on_github = bool(d.get("machines"))
         where = (
-            f"GitHub-hosted runners ({esc(cpu)}, {esc(m.get('cpus') or '?')} CPUs, Linux {esc(m.get('kernel') or '?')}), "
+            f"GitHub-hosted runners with {esc(m.get('cpus') or '?')} CPUs ({esc(runner_cpus(d))}), "
             "one runner per repository and scenario group, git and Ferabido always on the same one"
             if on_github
             else f"{esc(cpu)} ({esc(m.get('cpus') or '?')} CPUs, Linux {esc(m.get('kernel') or '?')})"
