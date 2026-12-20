@@ -70,3 +70,27 @@ jobs:
             if (Test-Path "$env:BIN\git.exe") { throw 'undo left git.exe' }
           }
           $global:LASTEXITCODE = 0
+      - name: Credential manager
+        # Releases from 0.1.2 on: without any helper (no Git for Windows
+        # configuration), a failed sign-in suggests the command; the command
+        # installs Git Credential Manager and --undo removes it again.
+        shell: pwsh
+        env:
+          BIN: ${{ runner.temp }}\ferabido\bin
+        run: |
+          $f = "$env:BIN\ferabido.exe"
+          if (-not ((& $f setup -h) -match 'credential-manager')) { Write-Host 'release has no setup --credential-manager'; exit 0 }
+          $env:GIT_CONFIG_NOSYSTEM = '1'
+          $env:GIT_CONFIG_GLOBAL = "$env:RUNNER_TEMP\gitconfig"
+          $env:LOCALAPPDATA = "$env:RUNNER_TEMP\appdata"
+          $err = & $f ls-remote https://github.com/ferabido/cove 2>&1 | Out-String
+          Write-Host $err
+          if ($err -notmatch 'ferabido setup --credential-manager') { throw 'no hint' }
+          & $f setup --credential-manager
+          if ($LASTEXITCODE -ne 0) { throw 'install failed' }
+          $h = & $f config --global credential.helper
+          if ($h -notmatch 'git-credential-manager\.exe$') { throw "helper is $h" }
+          & $f setup --credential-manager --undo
+          if ($LASTEXITCODE -ne 0) { throw 'undo failed' }
+          if (& $f config --global credential.helper) { throw 'helper still set' }
+          $global:LASTEXITCODE = 0
