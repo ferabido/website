@@ -533,7 +533,6 @@ table.data code { color: var(--ink); }
 
 /* ------------------------------------------------------------ notice + cta */
 
-#notice { padding-top: 0; }
 
 .cta { position: relative; overflow: hidden; border-top: 1px solid var(--line); background: radial-gradient(700px 320px at 50% 0%, rgba(244, 114, 47, 0.2), transparent 72%), var(--bg-alt); }
 .cta .install { margin-top: 34px; }
