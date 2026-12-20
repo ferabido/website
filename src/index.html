@@ -585,6 +585,10 @@ ferabido is an independent reimplementation, not the official git.</span>
       <pre class="cmdline" data-copy><code><span class="p">$</span> ferabido setup --as-git          <span class="c"># use Ferabido as git</span>
 <span class="p">$</span> ferabido setup --status          <span class="c"># which git is in use</span>
 <span class="p">$</span> ferabido setup --as-git --undo   <span class="c"># back to your previous git</span></code></pre>
+      <h3>Signing in to GitHub and others</h3>
+      <p>Without Git for Windows or another credential helper, one command sets up Git Credential Manager (checked against a fixed SHA-256, installed for your user only). On Windows, Ferabido suggests it when a sign-in fails.</p>
+      <pre class="cmdline" data-copy><code><span class="p">$</span> ferabido setup --credential-manager          <span class="c"># install and use it</span>
+<span class="p">$</span> ferabido setup --credential-manager --undo   <span class="c"># remove it again</span></code></pre>
     </div>
     <p class="fine downloads-note">Latest release, version {{version}}. <a href="{{repo_url}}/releases/latest" rel="noopener">Release notes and checksums</a> · <a href="{{repo_url}}/releases" rel="noopener">all releases</a> · <a href="docs/as-git.html">Using Ferabido as git</a>.</p>
     <div class="hero-actions center">

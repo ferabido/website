@@ -839,6 +839,7 @@ table.data code { color: var(--ink); }
   border: 1px solid var(--line-2); border-radius: 14px; background: #110d0c;
 }
 .as-git h3 { margin: 0 0 6px; font-size: 17px; }
+.as-git .cmdline + h3 { margin-top: 20px; }
 .as-git p { margin: 0 0 14px; color: var(--ink-2); font-size: 15px; }
 .as-git .cmdline { margin: 0; border: 1px solid var(--line); border-radius: 10px; background: #0c0908; }
 .cta .as-git + .downloads-note { margin-top: 18px; }
