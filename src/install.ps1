@@ -22,21 +22,26 @@ $asGit = if ($env:FERABIDO_AS_GIT) { $env:FERABIDO_AS_GIT.ToLower() } else { 'as
 
 $arch = $env:PROCESSOR_ARCHITECTURE
 if ($env:PROCESSOR_ARCHITEW6432) { $arch = $env:PROCESSOR_ARCHITEW6432 }
-# ARM64 Windows runs the x86_64 build through emulation.
 if ($arch -notin @('AMD64', 'ARM64')) {
     throw "No prebuilt Ferabido for $arch; see $repo#building"
 }
-$target = 'x86_64-pc-windows-msvc'
-$archive = "ferabido-$target.zip"
+$target = if ($arch -eq 'ARM64') { 'aarch64-pc-windows-msvc' } else { 'x86_64-pc-windows-msvc' }
 $url = "$repo/releases/latest/download"
 
 $tmp = Join-Path ([IO.Path]::GetTempPath()) ("ferabido-" + [guid]::NewGuid())
 New-Item -ItemType Directory -Path $tmp | Out-Null
 try {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    Invoke-WebRequest -UseBasicParsing "$url/SHA256SUMS" -OutFile (Join-Path $tmp 'SHA256SUMS')
+    # Releases before 0.1.1 have no ARM64 build: the x86_64 one runs
+    # emulated on Windows on ARM.
+    if ($target -like 'aarch64-*' -and -not (Select-String -Quiet -SimpleMatch "ferabido-$target.zip" (Join-Path $tmp 'SHA256SUMS'))) {
+        Write-Host 'No ARM64 build in this release; installing the x86_64 build (runs emulated).'
+        $target = 'x86_64-pc-windows-msvc'
+    }
+    $archive = "ferabido-$target.zip"
     Write-Host "Downloading $archive"
     Invoke-WebRequest -UseBasicParsing "$url/$archive" -OutFile (Join-Path $tmp $archive)
-    Invoke-WebRequest -UseBasicParsing "$url/SHA256SUMS" -OutFile (Join-Path $tmp 'SHA256SUMS')
     $line = Get-Content (Join-Path $tmp 'SHA256SUMS') | Where-Object { $_ -match " $([regex]::Escape($archive))$" }
     if (-not $line) { throw "$archive is not in SHA256SUMS" }
     $want = ($line -split ' ')[0].ToLower()

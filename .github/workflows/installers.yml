@@ -37,7 +37,11 @@ jobs:
           fi
 
   windows:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, windows-11-arm]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - name: install.ps1
@@ -52,6 +56,8 @@ jobs:
           BIN: ${{ runner.temp }}\ferabido\bin
         run: |
           & "$env:BIN\ferabido.exe" --version
+          (Get-Command "$env:BIN\ferabido.exe").FileVersionInfo | Out-Null
+          Write-Host "machine: $env:PROCESSOR_ARCHITECTURE"
           & "$env:BIN\fer.exe" --version
           & "$env:BIN\ferabido.exe" setup -h *> $null
           if ($LASTEXITCODE -eq 0) {
