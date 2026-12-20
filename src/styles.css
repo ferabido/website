@@ -534,11 +534,6 @@ table.data code { color: var(--ink); }
 /* ------------------------------------------------------------ notice + cta */
 
 #notice { padding-top: 0; }
-.notice { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 22px; padding: 30px 32px; border-color: var(--line-2); }
-.notice h2 { font-size: 26px; margin: 0 0 10px; letter-spacing: -0.03em; }
-.notice p { font-size: 14.5px; color: var(--ink-3); line-height: 1.65; }
-.notice p + p { margin-top: 10px; }
-.notice strong { color: var(--ink-2); }
 
 .cta { position: relative; overflow: hidden; border-top: 1px solid var(--line); background: radial-gradient(700px 320px at 50% 0%, rgba(244, 114, 47, 0.2), transparent 72%), var(--bg-alt); }
 .cta .install { margin-top: 34px; }
