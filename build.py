@@ -468,24 +468,44 @@ def render_bench_table(b: Bench) -> str:
 
 
 def render_bench_losses(b: Bench) -> str:
-    """Scenarios where git is still ahead; empty when there are none."""
-    worst: dict[str, float] = {}
-    for (scenario, _), row in b.rows.items():
-        ratio = b.ratio(row)
-        if ratio > 1.005:
-            worst[scenario] = max(worst.get(scenario, 0), ratio)
-    if not worst:
+    """Scenarios where git is still ahead in at least one repository; empty when there are none.
+
+    Each scenario names the repositories where git is ahead, with both times, and
+    says in how many of the others Ferabido is faster: a scenario that is slower on
+    one small repository only must not read as slower everywhere."""
+    labels = {key: label for key, label, _ in REPOS}
+    by_scenario: dict[str, list] = {}
+    for (scenario, repo), row in b.rows.items():
+        by_scenario.setdefault(scenario, []).append((repo, row))
+    entries = []
+    for scenario, rows in by_scenario.items():
+        losses = sorted(((b.ratio(row), repo, row) for repo, row in rows if b.ratio(row) > 1.005), reverse=True)
+        if not losses:
+            continue
+        wins = sum(1 for _, row in rows if b.ratio(row) < 0.995)
+        entries.append((losses[0][0], scenario, losses, wins))
+    if not entries:
         return ""
-    items = "".join(
-        f'<li><code>{esc(SCENARIOS.get(s, (s, ""))[0])}</code> <span class="dim">{esc(SCENARIOS.get(s, (s, ""))[1])}</span>'
-        f'<span class="chip chip-loss">up to <b>{fmt_factor(r)[0]}</b> slower</span></li>'
-        for s, r in sorted(worst.items(), key=lambda kv: -kv[1])
-    )
+    items = []
+    for _, scenario, losses, wins in sorted(entries, key=lambda e: -e[0]):
+        cmd, what = SCENARIOS.get(scenario, (scenario, ""))
+        chips = "".join(
+            f'<span class="chip chip-loss"><b>{ratio:.2f}×</b> slower on {esc(labels.get(repo, repo))} '
+            f'({fmt_time(row["ferabido"]["median_s"])} vs {fmt_time(row["git"]["median_s"])})</span>'
+            for ratio, repo, row in losses
+        )
+        if wins:
+            chips += (
+                f'<span class="chip chip-win">faster on {"the other" if wins + len(losses) == len(b.repos) else ""} '
+                f'<b>{wins}</b> {"repository" if wins == 1 else "repositories"}</span>'
+            ).replace("on  <b>", "on <b>")
+        items.append(f'<li><code>{esc(cmd)}</code> <span class="dim">{esc(what)}</span>{chips}</li>')
     return (
         '<div class="callout"><h3>Where git is still ahead</h3>'
-        "<p>Ferabido was built to match git case by case before it was tuned. These operations are not there yet; "
-        "the goal is to be faster than git in every one of them without using more memory.</p>"
-        f'<ul class="losses">{items}</ul></div>'
+        "<p>Ferabido was built to match git case by case before it was tuned. In these measurements git is still "
+        "ahead on at least one repository; the times are Ferabido's and git's. "
+        "The goal is to be faster than git in every one of them without using more memory.</p>"
+        f'<ul class="losses">{"".join(items)}</ul></div>'
     )
 
 
