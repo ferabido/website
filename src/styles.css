@@ -889,9 +889,6 @@ a.shot:hover { border-color: var(--rust-2); transform: translateY(-2px); }
 .cove-features li { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
 .cove-features code { color: var(--rust-ink); }
 
-.cove-perf { margin-top: 44px; padding: 24px 26px 20px; }
-.cove-perf-row { display: grid; grid-template-columns: minmax(190px, 0.6fr) minmax(0, 2fr); gap: 8px 26px; align-items: center; padding: 4px 0; border-top: 1px solid var(--line); }
-.cove-perf-row .hero-bars { margin: 14px 0; gap: 8px; }
 .cove-move { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
 @media (max-width: 1080px) {
@@ -899,9 +896,8 @@ a.shot:hover { border-color: var(--rust-2); transform: translateY(-2px); }
   .cove-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
-  .cove-features, .cove-move, .cove-perf-row { grid-template-columns: minmax(0, 1fr); }
+  .cove-features, .cove-move { grid-template-columns: minmax(0, 1fr); }
   .cove-hero { padding: 48px 0 56px; }
   .brand-sub { margin-left: 0; padding-left: 12px; }
-  .cove-perf { padding: 20px 16px 16px; }
   .tour .tab { padding: 11px 10px; font-size: 13.5px; }
 }

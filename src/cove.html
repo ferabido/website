@@ -61,9 +61,9 @@
     <p class="lead">Cove hosts your repositories, issues, pull requests, CI and packages on your own server. It is written in Rust on top of Ferabido, needs no git installation and opens every function to AI agents.</p>
     <div class="hero-actions center">
       <a class="btn btn-primary btn-lg" href="#features">See all features</a>
-      <a class="btn btn-ghost btn-lg" href="#tour">Take the tour</a>
+      <a class="btn btn-ghost btn-lg" href="{{cove_repo_url}}" rel="noopener">Source on GitHub</a>
     </div>
-    <p class="cove-status"><span class="pill-dot pill-dot-wip" aria-hidden="true"></span>In development. There is no public release yet.</p>
+    <p class="cove-status"><span class="pill-dot pill-dot-wip" aria-hidden="true"></span>In development. The source is public, there is no release yet.</p>
   </div>
   <div class="wrap">
     <div class="shot shot-hero">
@@ -291,12 +291,6 @@ ferabido-server = <span class="hl-s">"={{cove_ferabido_version}}"</span>  <span 
     <p class="eyebrow">Speed</p>
     <h2>Quick to start, quick to answer.</h2>
     <p class="section-lead">Cove idles at about {{cove_idle_mib}} MiB of memory and is ready about {{cove_start_ms}} ms after a restart. Git operations take as long as the work itself, because no process has to start first.</p>
-
-    <div class="card cove-perf">
-      <div class="card-head"><span class="eyebrow">Cove vs. Gitea {{cove_perf_gitea}}</span>{{cove_perf_tag}}</div>
-      {{cove_perf}}
-      <p class="chart-foot">Median times in milliseconds, lower is better, each row has its own scale. Measured in {{cove_perf_date}} on one workstation (Ryzen 9 5950X) that was also doing other work. The two servers were partly measured on different days, so read this as a first impression, not as a benchmark.</p>
-    </div>
   </div>
 </section>
 
@@ -361,7 +355,7 @@ ferabido-server = <span class="hl-s">"={{cove_ferabido_version}}"</span>  <span 
     <div class="faq">
       <details>
         <summary>Can I download Cove?</summary>
-        <p>Not yet. Cove is still in development and its source is not public. The library it is built on is: <a href="../docs/library/getting-started.html">ferabido-lib</a> is MIT licensed and on crates.io.</p>
+        <p>There is no release to download yet. Cove is still in development, but its <a href="{{cove_repo_url}}" rel="noopener">source code</a> is public under the MIT license, so you can build it yourself with Rust.</p>
       </details>
       <details>
         <summary>Do I need AI to use it?</summary>
@@ -408,6 +402,7 @@ ferabido-server = <span class="hl-s">"={{cove_ferabido_version}}"</span>  <span 
       <a href="#agents">For agents</a>
       <a href="#features">Features</a>
       <a href="#gitea">Coming from Gitea</a>
+      <a href="{{cove_repo_url}}" rel="noopener">Source code</a>
     </nav>
     <nav aria-label="Ferabido">
       <h3>Ferabido</h3>

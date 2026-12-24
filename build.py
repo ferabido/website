@@ -656,25 +656,10 @@ def imprint_html(site: dict, release: bool) -> tuple[str, bool]:
 # ------------------------------------------------------------------ cove
 
 
-def render_cove_perf(perf: dict) -> str:
-    """One row per operation, Cove against Gitea; each row has its own scale."""
-    rows = []
-    for row in perf["rows"]:
-        cove, gitea = row["cove_ms"], row["gitea_ms"]
-        top = max(cove, gitea)
-        rows.append(
-            f'<div class="cove-perf-row"><div class="bench-label"><code>{esc(row["label"])}</code>'
-            f'<span>{esc(row["hint"])}</span></div><div class="hero-bars">'
-            + bar("ferabido", "Cove", f"{cove} ms", cove / top)
-            + bar("git", "Gitea", f"{gitea} ms", gitea / top)
-            + "</div></div>"
-        )
-    return "\n".join(rows)
-
-
-def cove_values(cove: dict, release: bool) -> dict:
+def cove_values(cove: dict) -> dict:
     perf = cove["perf"]
     return {
+        "cove_repo_url": esc(cove["repo_url"]),
         "cove_ferabido_version": esc(cove["ferabido_version"]),
         "cove_mcp_tools": cove["mcp_tools"],
         "cove_mcp_toolsets": cove["mcp_toolsets"],
@@ -683,12 +668,8 @@ def cove_values(cove: dict, release: bool) -> dict:
         "cove_api_version": esc(cove["api_version"]),
         "cove_package_formats": cove["package_formats"],
         "cove_highlight_languages": cove["highlight_languages"],
-        "cove_perf": render_cove_perf(perf),
-        "cove_perf_date": esc(perf["date"]),
-        "cove_perf_gitea": esc(perf["gitea"]),
         "cove_idle_mib": perf["idle_mib"],
         "cove_start_ms": perf["start_ms"],
-        "cove_perf_tag": draft_tag("Draft: measure again before publishing", release),
     }
 
 
@@ -923,7 +904,7 @@ def build(out: Path, release: bool, bench_path: Path) -> int:
 
     # Cove, the companion project: in every draft, in a release only once it is public.
     show_cove = not release or bool(claims.get("cove_public"))
-    values.update(cove_values(load_json(SITE / "data" / "cove.json"), release))
+    values.update(cove_values(load_json(SITE / "data" / "cove.json")))
     values["cove_nav"] = '<a href="cove/">Cove</a>' if show_cove else ""
     values["cove_footer"] = '<a href="cove/">Cove, the forge</a>' if show_cove else ""
     values["cove_teaser"] = render_template("cove-teaser.html", values) if show_cove else ""

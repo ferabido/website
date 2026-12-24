@@ -87,7 +87,7 @@ jobs:
           $env:GIT_CONFIG_SYSTEM = "$env:RUNNER_TEMP\systemconfig"
           $env:GIT_CONFIG_GLOBAL = "$env:RUNNER_TEMP\gitconfig"
           $env:LOCALAPPDATA = "$env:RUNNER_TEMP\appdata"
-          $err = & $f ls-remote https://github.com/ferabido/cove 2>&1 | Out-String
+          $err = & $f ls-remote https://github.com/ferabido/no-such-repository 2>&1 | Out-String
           Write-Host $err
           if ($err -notmatch 'ferabido setup --credential-manager') { throw 'no hint' }
           & $f setup --credential-manager

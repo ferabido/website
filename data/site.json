@@ -16,7 +16,7 @@
   },
   "claims": {
     "security_reporting": true,
-    "cove_public": false
+    "cove_public": true
   },
   "website_repo_url": "https://github.com/ferabido/website"
 }
