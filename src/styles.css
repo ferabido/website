@@ -840,3 +840,68 @@ table.data code { color: var(--ink); }
 @media (max-width: 640px) {
   .os-pick .tabpanel, .as-git { padding: 16px; }
 }
+
+/* ------------------------------------------------------------ Cove: teaser on the home page and /cove/ */
+
+.shot {
+  display: block; overflow: hidden; border: 1px solid var(--line-2); border-radius: var(--radius); background: var(--panel);
+  box-shadow: 0 50px 110px -60px rgba(244, 114, 47, 0.6);
+}
+.shot img { width: 100%; height: auto; }
+a.shot { transition: border-color 0.15s ease, transform 0.15s ease; }
+a.shot:hover { border-color: var(--rust-2); transform: translateY(-2px); }
+
+.cove-teaser {
+  overflow: hidden; border-top: 1px solid var(--line);
+  background: radial-gradient(760px 420px at 84% 50%, rgba(244, 114, 47, 0.16), transparent 72%), var(--bg);
+}
+.cove-teaser-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 56px; align-items: center; }
+.cove-h2-mark { margin-bottom: 18px; }
+.cove-points { display: grid; gap: 14px; margin: 28px 0 30px; }
+.cove-points li { display: grid; gap: 2px; padding-left: 16px; border-left: 2px solid var(--rust-2); }
+.cove-points span { font-size: 14.5px; color: var(--ink-3); }
+.cove-teaser .hero-actions { align-items: center; gap: 14px 20px; }
+.cove-status { display: inline-flex; align-items: center; gap: 11px; font-size: 14px; color: var(--ink-3); }
+.pill-dot-wip { background: var(--warn); box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.14); }
+
+.brand-sub { margin-left: -14px; padding-left: 14px; border-left: 1px solid var(--line-2); font: 700 18px/1.2 var(--sans); letter-spacing: -0.02em; color: var(--ink-2); }
+.brand-sub:hover { color: var(--ink); text-decoration: none; }
+
+.cove-hero { padding: 72px 0 84px; }
+.cove-hero-head { position: relative; text-align: center; }
+.cove-logo { margin: 0 auto 26px; filter: drop-shadow(0 20px 44px rgba(244, 114, 47, 0.42)); }
+.cove-hero h1 { margin-top: 0; }
+.cove-hero .lead { margin-inline: auto; }
+.cove-hero .cove-status { margin-top: 20px; }
+.shot-hero { position: relative; margin-top: 48px; }
+
+.checks-1 { grid-template-columns: minmax(0, 1fr); }
+#library .hero-actions { margin-top: 40px; }
+
+.tour { margin-top: 40px; }
+.tour .tablist { border-bottom: 1px solid var(--line); margin-bottom: 22px; }
+.tour .tab { padding: 12px 16px; font-size: 15px; }
+.tour figcaption { margin-top: 16px; font-size: 15px; color: var(--ink-3); }
+
+.cove-features { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px 34px; margin-top: 52px; }
+.cove-features article { border-top: 2px solid var(--rust-3); padding-top: 18px; }
+.cove-features ul { display: grid; gap: 10px; margin-top: 14px; }
+.cove-features li { font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+.cove-features code { color: var(--rust-ink); }
+
+.cove-perf { margin-top: 44px; padding: 24px 26px 20px; }
+.cove-perf-row { display: grid; grid-template-columns: minmax(190px, 0.6fr) minmax(0, 2fr); gap: 8px 26px; align-items: center; padding: 4px 0; border-top: 1px solid var(--line); }
+.cove-perf-row .hero-bars { margin: 14px 0; gap: 8px; }
+.cove-move { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 1080px) {
+  .cove-teaser-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .cove-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .cove-features, .cove-move, .cove-perf-row { grid-template-columns: minmax(0, 1fr); }
+  .cove-hero { padding: 48px 0 56px; }
+  .brand-sub { margin-left: 0; padding-left: 12px; }
+  .cove-perf { padding: 20px 16px 16px; }
+  .tour .tab { padding: 11px 10px; font-size: 13.5px; }
+}

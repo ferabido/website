@@ -1,0 +1,30 @@
+{
+  "_comment": "Facts on /cove/ and in the teaser. Update them from the Cove repository when it moves; 'source' says where each one comes from.",
+  "ferabido_version": "0.1.4",
+  "mcp_tools": 364,
+  "mcp_toolsets": 28,
+  "api_operations": 438,
+  "api_total": 452,
+  "api_version": "1.24.5",
+  "package_formats": 22,
+  "highlight_languages": 15,
+  "perf": {
+    "date": "December 2026",
+    "gitea": "1.24.6",
+    "rows": [
+      {"label": "git clone", "hint": "3,000 commits, 21,030 objects, over HTTP", "cove_ms": 185, "gitea_ms": 266},
+      {"label": "git push", "hint": "one commit, over HTTP", "cove_ms": 40, "gitea_ms": 287},
+      {"label": "git fetch", "hint": "nothing new", "cove_ms": 17, "gitea_ms": 18}
+    ],
+    "idle_mib": 49,
+    "start_ms": 31
+  },
+  "source": {
+    "ferabido_version": "Cargo.toml",
+    "mcp_tools, mcp_toolsets": "docs/mcp/cost.md",
+    "api_*": "README.md, REST API progress",
+    "package_formats": "docs/dev/packages.md: 20 client protocols, container images and generic files",
+    "highlight_languages": "Cargo.toml, tree-sitter grammars",
+    "perf": "docs/perf/README.md (workstation, not a quiet machine; the runs of the two servers are from different days)"
+  }
+}

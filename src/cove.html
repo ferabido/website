@@ -1,0 +1,432 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="{{robots}}">
+<title>Cove: a self-hosted forge built on Ferabido</title>
+<meta name="description" content="Cove is a self-hosted software forge in Rust: repositories, issues, pull requests, CI and packages in one binary, with every function open to AI agents over MCP. In development.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0e0b0a">
+<link rel="canonical" href="{{site_url}}cove/">
+<link rel="icon" href="../assets/cove-mark.svg" type="image/svg+xml">
+<link rel="alternate icon" href="../assets/favicon.ico" sizes="32x32">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Cove: a self-hosted forge built on Ferabido">
+<meta property="og:description" content="Repositories, issues, pull requests, CI and packages in one binary, with every function open to AI agents over MCP.">
+<meta property="og:url" content="{{site_url}}cove/">
+<meta property="og:image" content="{{site_url}}assets/og.png">
+<link rel="stylesheet" href="../styles.css">
+<script src="../app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{draft_banner}}
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../" aria-label="Ferabido home">
+      <img src="../assets/logo-mark.svg" alt="" width="27" height="28">
+      <span class="brand-name"><span class="r">fer</span>abido</span>
+    </a>
+    <a class="brand-sub" href="./" aria-current="page">Cove</a>
+    <nav class="nav-links" aria-label="On this page">
+      <a href="#agents">Agents</a>
+      <a href="#tour">Tour</a>
+      <a href="#features">Features</a>
+      <a href="#library">Library</a>
+      <a href="#speed">Speed</a>
+      <a href="#security">Security</a>
+      <a href="#gitea">From Gitea</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../">About Ferabido</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================ hero -->
+<section class="hero cove-hero">
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="wrap cove-hero-head">
+    <img class="cove-logo" src="../assets/cove-mark.svg" alt="" width="96" height="96">
+    <h1>Your own forge. <span class="grad">In one binary.</span></h1>
+    <p class="lead">Cove hosts your repositories, issues, pull requests, CI and packages on your own server. It is written in Rust on top of Ferabido, needs no git installation and opens every function to AI agents.</p>
+    <div class="hero-actions center">
+      <a class="btn btn-primary btn-lg" href="#features">See all features</a>
+      <a class="btn btn-ghost btn-lg" href="#tour">Take the tour</a>
+    </div>
+    <p class="cove-status"><span class="pill-dot pill-dot-wip" aria-hidden="true"></span>In development. There is no public release yet.</p>
+  </div>
+  <div class="wrap">
+    <div class="shot shot-hero">
+      <img src="../assets/cove/repo.webp" alt="A repository in Cove with its files, README, languages and milestones" width="1600" height="1000">
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ stats -->
+<section class="stats" aria-label="Cove in numbers">
+  <div class="wrap stats-grid">
+    <div class="stat"><b class="grad">{{cove_mcp_tools}}</b><span>MCP tools. What the web interface can do, an agent can do too</span></div>
+    <div class="stat"><b>{{cove_api_operations}}<small> / {{cove_api_total}}</small></b><span>operations of Gitea's REST API {{cove_api_version}} implemented; the others do not apply to Cove</span></div>
+    <div class="stat"><b>{{cove_package_formats}}</b><span>package formats, from container images to npm, Cargo and Debian</span></div>
+    <div class="stat"><b>0</b><span>git processes started. All git work happens inside the server</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ agents -->
+<section class="section" id="agents">
+  <div class="wrap">
+    <p class="eyebrow">Built for agents</p>
+    <h2>Agents get the whole forge.</h2>
+    <p class="section-lead">In Cove, each function is written once as a service. The MCP server was the first interface to those services, before the web pages and the REST API. An agent works with the same rules and the same permissions as a person.</p>
+
+    <div class="split">
+      <ul class="checks">
+        <li><h3>Work without a clone</h3><p>Read files, search code, blame, compare, commit changes and apply patches directly on the server.</p></li>
+        <li><h3>Only the tools you need</h3><p>{{cove_mcp_toolsets}} toolsets, four of them on by default. An agent or a URL parameter turns on more.</p></li>
+        <li><h3>Sign in, or use a token</h3><p>OAuth 2.1 for remote clients, scoped access tokens for scripts, a stdio bridge for desktop apps.</p></li>
+        <li><h3>Text stays data</h3><p>Issue texts and comments reach the model marked as untrusted, so they are not mistaken for instructions.</p></li>
+        <li><h3>Deleting takes a second step</h3><p>Destructive tools want a confirmation that names what will be deleted.</p></li>
+        <li><h3>Every call on record</h3><p>Administrators can look up which tool was called, by whom, and what came of it.</p></li>
+      </ul>
+
+      <div class="term card" aria-label="Connecting an MCP client to Cove">
+        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>your server, your agent</span></div>
+<pre><code><span class="p">$</span> ./ferabido-cove serve
+<span class="o">  http   http://127.0.0.1:3000
+  ssh    127.0.0.1:2222</span>
+
+<span class="p">$</span> claude mcp add --transport http cove \
+    http://127.0.0.1:3000/mcp
+
+<span class="c"># then ask, for example:</span>
+<span class="o">"Create the repository hello, add a README
+ and open an issue for the first release."</span>
+
+<span class="p">$</span> git clone http://127.0.0.1:3000/admin/hello.git</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ tour -->
+<section class="section section-alt" id="tour">
+  <div class="wrap">
+    <p class="eyebrow">Tour</p>
+    <h2>A forge you already know how to use.</h2>
+    <p class="section-lead">Pages come finished from the server and stay light. There is a dark and a light theme, a command palette and an English and a German interface.</p>
+
+    <div class="tour" data-tabs>
+      <div class="tablist" role="tablist" aria-label="Screens">
+        <button class="tab" role="tab" id="t-tab-pull" aria-controls="t-panel-pull" aria-selected="true" tabindex="0">Pull request</button>
+        <button class="tab" role="tab" id="t-tab-diff" aria-controls="t-panel-diff" aria-selected="false" tabindex="-1">Changes</button>
+        <button class="tab" role="tab" id="t-tab-issues" aria-controls="t-panel-issues" aria-selected="false" tabindex="-1">Issues</button>
+        <button class="tab" role="tab" id="t-tab-board" aria-controls="t-panel-board" aria-selected="false" tabindex="-1">Board</button>
+        <button class="tab" role="tab" id="t-tab-code" aria-controls="t-panel-code" aria-selected="false" tabindex="-1">Code</button>
+      </div>
+      <figure class="tabpanel" role="tabpanel" id="t-panel-pull" aria-labelledby="t-tab-pull">
+        <div class="shot"><img src="../assets/cove/pull.webp" alt="A pull request with a review comment on a line and an approval" width="1600" height="1000" loading="lazy"></div>
+        <figcaption>Reviews, checks and merge rules in one place. Merge by merge commit, rebase or squash, or let Cove merge once everything passes.</figcaption>
+      </figure>
+      <figure class="tabpanel" role="tabpanel" id="t-panel-diff" aria-labelledby="t-tab-diff" hidden>
+        <div class="shot"><img src="../assets/cove/diff.webp" alt="A changed file of a pull request with a review comment below it" width="1600" height="1000" loading="lazy"></div>
+        <figcaption>Comment on lines, suggest a change and apply it from the browser.</figcaption>
+      </figure>
+      <figure class="tabpanel" role="tabpanel" id="t-panel-issues" aria-labelledby="t-tab-issues" hidden>
+        <div class="shot"><img src="../assets/cove/issues.webp" alt="The issue list with labels, milestones and assignees" width="1600" height="1000" loading="lazy"></div>
+        <figcaption>Labels, milestones, assignees, due dates, dependencies, forms and time tracking.</figcaption>
+      </figure>
+      <figure class="tabpanel" role="tabpanel" id="t-panel-board" aria-labelledby="t-tab-board" hidden>
+        <div class="shot"><img src="../assets/cove/board.webp" alt="A project board with three columns" width="1600" height="1000" loading="lazy"></div>
+        <figcaption>Boards for a repository, an organization or just for you.</figcaption>
+      </figure>
+      <figure class="tabpanel" role="tabpanel" id="t-panel-code" aria-labelledby="t-tab-code" hidden>
+        <div class="shot"><img src="../assets/cove/code.webp" alt="A Rust source file with syntax highlighting" width="1600" height="1000" loading="lazy"></div>
+        <figcaption>Syntax highlighting for {{cove_highlight_languages}} languages, blame, history and an editor in the browser.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ features -->
+<section class="section" id="features">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2>Everything in the box.</h2>
+    <p class="section-lead">All of this is built and part of the same binary. There are no plugins to add and no paid edition.</p>
+
+    <div class="cove-features">
+      <article>
+        <h3>Code</h3>
+        <ul>
+          <li>Clone, fetch and push over HTTP and SSH, with a built-in SSH server</li>
+          <li>Files, history, blame, diffs and comparisons</li>
+          <li>Search across all code, with an index</li>
+          <li>Edit, upload and rename files in the browser</li>
+          <li>Git LFS with locks</li>
+          <li>Signed commits: SSH and OpenPGP signatures checked</li>
+          <li>Forks that share storage with the original</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Pull requests</h3>
+        <ul>
+          <li>Reviews with line comments, approvals and suggestions</li>
+          <li>Merge commit, rebase, squash and fast-forward</li>
+          <li>Merge automatically when reviews and checks are in</li>
+          <li>Resolve conflicts in the browser</li>
+          <li>Branch and tag protection, CODEOWNERS</li>
+          <li>Drafts, reverts and cherry-picks</li>
+          <li>Open a pull request with a plain <code>git push</code></li>
+        </ul>
+      </article>
+      <article>
+        <h3>Issues and planning</h3>
+        <ul>
+          <li>Labels, milestones, assignees and mentions</li>
+          <li>Templates and forms</li>
+          <li>Dependencies, due dates and time tracking</li>
+          <li>Project boards</li>
+          <li>A wiki for each repository</li>
+          <li>Notifications in the browser and by e-mail</li>
+          <li>Activity, insights and release notes</li>
+        </ul>
+      </article>
+      <article>
+        <h3>CI and automation</h3>
+        <ul>
+          <li>Actions: workflows run on Gitea's runner, unmodified</li>
+          <li>Secrets, variables, artifacts and caches</li>
+          <li>Reusable workflows, manual and scheduled runs</li>
+          <li>Webhooks with Gitea's payloads, chat formats included</li>
+          <li>Commit statuses as merge conditions</li>
+          <li>Woodpecker and other CI servers through the REST API</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Packages and releases</h3>
+        <ul>
+          <li>Container images</li>
+          <li>npm, Cargo, PyPI, Maven, NuGet, Go, Composer, RubyGems, Pub, Swift</li>
+          <li>Debian, RPM, Alpine and Arch repositories</li>
+          <li>Helm, Conan, Conda, CRAN, Chef, Vagrant and plain files</li>
+          <li>Quotas and cleanup rules</li>
+          <li>Releases with files and generated notes</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Teams and accounts</h3>
+        <ul>
+          <li>Organizations, teams and roles</li>
+          <li>Public, internal and private repositories</li>
+          <li>Passkeys and authenticator apps</li>
+          <li>Sign-in through OpenID Connect, OAuth2, LDAP or a reverse proxy</li>
+          <li>Cove as the sign-in provider for other apps</li>
+          <li>Scoped access tokens and deploy keys</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Moving in and connecting</h3>
+        <ul>
+          <li>Import from Gitea, Forgejo, Gogs, GitHub and GitLab, with issues and pull requests</li>
+          <li>Copy a whole Gitea instance from its data directory</li>
+          <li>Mirror repositories in both directions</li>
+          <li>Adopt repositories that already lie on disk</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Running it</h3>
+        <ul>
+          <li>Starts without a configuration file</li>
+          <li>SQLite built in, S3-compatible storage as an option</li>
+          <li>Backup and restore with one command each</li>
+          <li>Admin pages, health check, metrics and a <code>doctor</code> command</li>
+          <li>HTTPS with your own certificate, reloaded when it changes</li>
+          <li>A container image without a shell, running as a normal user</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ library -->
+<section class="section section-alt" id="library">
+  <div class="wrap">
+    <p class="eyebrow">Built on ferabido-lib</p>
+    <h2>The library, put to work.</h2>
+    <p class="section-lead">Many forges start a git program for page views and pushes. Cove calls Ferabido as a library instead. It uses the same crates you can add from <a href="https://crates.io/crates/ferabido-lib" rel="noopener">crates.io</a>, currently version {{cove_ferabido_version}}.</p>
+
+    <div class="split docs-split">
+      <div class="term card" aria-label="How Cove depends on Ferabido">
+        <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>Cargo.toml</span></div>
+<pre><code><span class="c"># Cove's git layer</span>
+[dependencies]
+ferabido-lib    = <span class="hl-s">"={{cove_ferabido_version}}"</span>  <span class="c"># open, read, write, merge</span>
+ferabido-server = <span class="hl-s">"={{cove_ferabido_version}}"</span>  <span class="c"># serve fetch and push</span></code></pre>
+      </div>
+      <ul class="checks checks-1">
+        <li><h3>Nothing to install next to it</h3><p>The server never starts <code>git</code> or any other program. A check in the source tree makes sure it stays that way.</p></li>
+        <li><h3>Merges in memory</h3><p>Merging, rebasing and editing in the browser need no temporary checkout on disk.</p></li>
+        <li><h3>Good for Ferabido, too</h3><p>What Cove needed was added to the library: serving fetches in process, building commits without an index, archives and more. Everyone who uses <code>ferabido-lib</code> has it.</p></li>
+      </ul>
+    </div>
+    <div class="hero-actions">
+      <a class="btn btn-ghost btn-lg" href="../docs/library/getting-started.html">Build your own with ferabido-lib</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ speed -->
+<section class="section" id="speed">
+  <div class="wrap">
+    <p class="eyebrow">Speed</p>
+    <h2>Quick to start, quick to answer.</h2>
+    <p class="section-lead">Cove idles at about {{cove_idle_mib}} MiB of memory and is ready about {{cove_start_ms}} ms after a restart. Git operations take as long as the work itself, because no process has to start first.</p>
+
+    <div class="card cove-perf">
+      <div class="card-head"><span class="eyebrow">Cove vs. Gitea {{cove_perf_gitea}}</span>{{cove_perf_tag}}</div>
+      {{cove_perf}}
+      <p class="chart-foot">Median times in milliseconds, lower is better, each row has its own scale. Measured in {{cove_perf_date}} on one workstation (Ryzen 9 5950X) that was also doing other work. The two servers were partly measured on different days, so read this as a first impression, not as a benchmark.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ security -->
+<section class="section section-alt" id="security">
+  <div class="wrap">
+    <p class="eyebrow">Security</p>
+    <h2>Careful with your code.</h2>
+    <div class="cards cards-3">
+      <article class="card feature">
+        <h3>Private by default</h3>
+        <p>New repositories are private. If you may not see something, Cove says it does not exist, in the browser, the API and MCP alike.</p>
+      </article>
+      <article class="card feature">
+        <h3>One place for the rules</h3>
+        <p>Permissions are decided in the services, never in a page or an endpoint. Tests check that no interface goes around them.</p>
+      </article>
+      <article class="card feature">
+        <h3>No <code>unsafe</code> in Cove</h3>
+        <p>Cove's own code is entirely safe Rust, and the compiler enforces it. Passwords are hashed with Argon2id and stored secrets are encrypted.</p>
+      </article>
+    </div>
+    <p class="plain"><strong>In plain words:</strong> Cove has been reviewed and fuzz-tested by the project itself. No outside party has audited it yet. Automatic certificates from Let's Encrypt are not built in, so use your own certificate or a reverse proxy.</p>
+  </div>
+</section>
+
+<!-- ============================================================ gitea -->
+<section class="section" id="gitea">
+  <div class="wrap">
+    <p class="eyebrow">Coming from Gitea</p>
+    <h2>Bring your tools and your links.</h2>
+    <p class="section-lead">Cove is its own program with its own data model. Where other tools connect, it follows Gitea: the REST API, webhook payloads, the runner protocol and the shape of the addresses.</p>
+
+    <div class="room cove-move">
+      <div class="room-col card room-in">
+        <h3><span class="tag tag-ok">Comes along</span></h3>
+        <ul>
+          <li><b>Repositories</b><span>all branches and tags</span></li>
+          <li><b>Issues, pull requests and releases</b><span>with their numbers, authors, times and files</span></li>
+          <li><b>Users and organizations</b><span>most passwords keep working</span></li>
+          <li><b>Links and bookmarks</b><span>page addresses keep their shape</span></li>
+        </ul>
+      </div>
+      <div class="room-col card">
+        <h3><span class="tag">Set up again</span></h3>
+        <ul>
+          <li><b>Access tokens and SSH keys</b><span>create or add them once more</span></li>
+          <li><b>Webhooks and teams</b><span>beyond the owners of an organization</span></li>
+          <li><b>Reviews and wikis</b><span>are not imported yet</span></li>
+          <li><b>MySQL or PostgreSQL</b><span>convert the Gitea database to SQLite first</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ faq -->
+<section class="section section-alt" id="faq">
+  <div class="wrap narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2>Good to know.</h2>
+    <div class="faq">
+      <details>
+        <summary>Can I download Cove?</summary>
+        <p>Not yet. Cove is still in development and its source is not public. The library it is built on is: <a href="../docs/library/getting-started.html">ferabido-lib</a> is MIT licensed and on crates.io.</p>
+      </details>
+      <details>
+        <summary>Do I need AI to use it?</summary>
+        <p>No. Cove is a complete forge with a web interface, git over HTTP and SSH and a REST API. The MCP server can be switched off.</p>
+      </details>
+      <details>
+        <summary>Is Cove a fork of Gitea?</summary>
+        <p>No. It is written from scratch in Rust and is not affiliated with Gitea. It speaks Gitea's API so that existing tools can connect.</p>
+      </details>
+      <details>
+        <summary>What does it run on?</summary>
+        <p>Linux on x86_64 and ARM64, as a single static binary or a container. Windows is not planned as a server platform.</p>
+      </details>
+      <details>
+        <summary>Do my users need Ferabido?</summary>
+        <p>No. Any git client works with Cove, and so does Ferabido.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ cta -->
+<section class="section cta">
+  <div class="wrap narrow center">
+    <h2>Cove is on its way. Ferabido is here.</h2>
+    <p class="section-lead">Try the engine behind Cove on your own repositories today.</p>
+    <div class="hero-actions center">
+      <a class="btn btn-primary btn-lg" href="../#install">Get Ferabido</a>
+      <a class="btn btn-ghost btn-lg" href="../docs/library/">Read the library guides</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="../assets/logo.svg" alt="Ferabido" width="180" height="40">
+      <p>Cove is a companion project of Ferabido, the Git-compatible version control system written in Rust.</p>
+    </div>
+    <nav aria-label="Cove">
+      <h3>Cove</h3>
+      <a href="#agents">For agents</a>
+      <a href="#features">Features</a>
+      <a href="#gitea">Coming from Gitea</a>
+    </nav>
+    <nav aria-label="Ferabido">
+      <h3>Ferabido</h3>
+      <a href="../">Home page</a>
+      <a href="../docs/">Documentation</a>
+      <a href="{{repo_url}}" rel="noopener">Source code</a>
+    </nav>
+    <nav aria-label="Legal">
+      <h3>Legal</h3>
+      <a href="../legal.html">Legal notice</a>
+      <a href="../legal.html#privacy">Privacy</a>
+      <a href="../legal.html#trademarks">Trademarks</a>
+    </nav>
+  </div>
+  <div class="wrap footer-legal">
+    <p>© {{year}} Ferabido contributors.</p>
+    <p>Ferabido and Cove are not affiliated with, endorsed by or supported by the Git project, Software Freedom Conservancy, Gitea, the Rust Foundation or Anthropic. Git and the Git logo are either registered trademarks or trademarks of Software Freedom Conservancy, Inc., corporate home of the Git Project, in the United States and/or other countries. All other names are trademarks of their respective owners and are used only to describe compatibility.</p>
+    <p class="dim">This site sets no cookies, loads nothing from third parties and does not track you. Built {{build_date}}. The people and projects in the screenshots are made up.</p>
+  </div>
+</footer>
+</body>
+</html>

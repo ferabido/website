@@ -15,7 +15,8 @@
     "vat_id": ""
   },
   "claims": {
-    "security_reporting": true
+    "security_reporting": true,
+    "cove_public": false
   },
   "website_repo_url": "https://github.com/ferabido/website"
 }

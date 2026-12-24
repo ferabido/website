@@ -15,6 +15,11 @@ default: ./ferabido, else ../ferabido) and the data of this repository:
     docs/**/*.md              the documentation pages (docs.py)
     data/bench.json           benchmark results (format of bench/results/*.json)
     data/site.json            links, operator details, claims to confirm
+    data/cove.json            facts about Cove, the companion project (/cove/)
+
+The page about Cove (src/cove.html, served at /cove/) and its teaser on the
+home page are part of a draft build. A release build leaves both out until
+claims.cove_public in site.json is true.
 
 --release refuses to build while something on the page is not backed by
 facts yet: placeholder benchmark numbers, an empty legal notice, or a claim
@@ -648,6 +653,45 @@ def imprint_html(site: dict, release: bool) -> tuple[str, bool]:
     return f'<address>{body}</address><p>E-mail: <a href="mailto:{mail}">{mail}</a></p>{extra}', True
 
 
+# ------------------------------------------------------------------ cove
+
+
+def render_cove_perf(perf: dict) -> str:
+    """One row per operation, Cove against Gitea; each row has its own scale."""
+    rows = []
+    for row in perf["rows"]:
+        cove, gitea = row["cove_ms"], row["gitea_ms"]
+        top = max(cove, gitea)
+        rows.append(
+            f'<div class="cove-perf-row"><div class="bench-label"><code>{esc(row["label"])}</code>'
+            f'<span>{esc(row["hint"])}</span></div><div class="hero-bars">'
+            + bar("ferabido", "Cove", f"{cove} ms", cove / top)
+            + bar("git", "Gitea", f"{gitea} ms", gitea / top)
+            + "</div></div>"
+        )
+    return "\n".join(rows)
+
+
+def cove_values(cove: dict, release: bool) -> dict:
+    perf = cove["perf"]
+    return {
+        "cove_ferabido_version": esc(cove["ferabido_version"]),
+        "cove_mcp_tools": cove["mcp_tools"],
+        "cove_mcp_toolsets": cove["mcp_toolsets"],
+        "cove_api_operations": cove["api_operations"],
+        "cove_api_total": cove["api_total"],
+        "cove_api_version": esc(cove["api_version"]),
+        "cove_package_formats": cove["package_formats"],
+        "cove_highlight_languages": cove["highlight_languages"],
+        "cove_perf": render_cove_perf(perf),
+        "cove_perf_date": esc(perf["date"]),
+        "cove_perf_gitea": esc(perf["gitea"]),
+        "cove_idle_mib": perf["idle_mib"],
+        "cove_start_ms": perf["start_ms"],
+        "cove_perf_tag": draft_tag("Draft: measure again before publishing", release),
+    }
+
+
 # ------------------------------------------------------------------ documentation
 
 
@@ -877,6 +921,13 @@ def build(out: Path, release: bool, bench_path: Path) -> int:
     }
     values.update(bench_texts(bench, site, reference))
 
+    # Cove, the companion project: in every draft, in a release only once it is public.
+    show_cove = not release or bool(claims.get("cove_public"))
+    values.update(cove_values(load_json(SITE / "data" / "cove.json"), release))
+    values["cove_nav"] = '<a href="cove/">Cove</a>' if show_cove else ""
+    values["cove_footer"] = '<a href="cove/">Cove, the forge</a>' if show_cove else ""
+    values["cove_teaser"] = render_template("cove-teaser.html", values) if show_cove else ""
+
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
@@ -885,6 +936,12 @@ def build(out: Path, release: bool, bench_path: Path) -> int:
     for name in ("styles.css", "app.js", "install.sh", "install.ps1"):
         shutil.copy2(SRC / name, out / name)
     shutil.copytree(SRC / "assets", out / "assets")
+    if show_cove:
+        (out / "cove").mkdir()
+        (out / "cove" / "index.html").write_text(render_template("cove.html", values), encoding="utf-8")
+    else:
+        shutil.rmtree(out / "assets" / "cove", ignore_errors=True)
+        (out / "assets" / "cove-mark.svg").unlink(missing_ok=True)
     doc_pages = build_docs(out, values, site, release)
     bust_cache(out)
     (out / ".nojekyll").write_text("")
@@ -895,7 +952,7 @@ def build(out: Path, release: bool, bench_path: Path) -> int:
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(
             f"  <url><loc>{esc(site['site_url'])}{p}</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n"
-            for p in ("", "legal.html", *doc_pages)
+            for p in ("", *(("cove/",) if show_cove else ()), "legal.html", *doc_pages)
         )
         + "</urlset>\n"
     )

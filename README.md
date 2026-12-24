@@ -14,6 +14,7 @@ always match the code. GitHub Pages serves it.
 | `src/` | Page templates with `{{placeholders}}` (`index`, `legal`, `404`, `doc`), styles, script and `assets/` (logo, favicons, social card) |
 | `art/og-card.svg` | Source of the social card `src/assets/og.png` |
 | `data/site.json` | Links, legal notice and claims that need the owner's confirmation |
+| `src/cove.html`, `src/cove-teaser.html`, `data/cove.json` | The page about Cove (`/cove/`), its teaser on the home page and the facts on both. Release builds leave them out until `claims.cove_public` in `data/site.json` is `true` |
 | `data/bench.json` | The benchmark results the site shows (format of Ferabido's `bench/results/*.json`) |
 | `.github/workflows/pages.yml` | Build and deploy to GitHub Pages: on push, nightly and by hand |
 | `dist/`, `ferabido/` | Build output and the Ferabido checkout; neither is committed |
