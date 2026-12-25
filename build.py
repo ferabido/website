@@ -660,6 +660,8 @@ def cove_values(cove: dict) -> dict:
     perf = cove["perf"]
     return {
         "cove_repo_url": esc(cove["repo_url"]),
+        "cove_version": esc(cove["version"]),
+        "cove_download": esc(f"{cove['repo_url']}/releases/download/v{cove['version']}/ferabido-cove-{cove['version']}"),
         "cove_ferabido_version": esc(cove["ferabido_version"]),
         "cove_mcp_tools": cove["mcp_tools"],
         "cove_mcp_toolsets": cove["mcp_toolsets"],

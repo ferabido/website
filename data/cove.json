@@ -1,6 +1,7 @@
 {
   "_comment": "Facts on /cove/ and in the teaser. Update them from the Cove repository when it moves; 'source' says where each one comes from.",
   "repo_url": "https://github.com/ferabido/cove",
+  "version": "0.1.0",
   "ferabido_version": "0.1.4",
   "mcp_tools": 364,
   "mcp_toolsets": 28,
@@ -14,6 +15,7 @@
     "start_ms": 31
   },
   "source": {
+    "version": "the latest release of ferabido/cove; the download links are built from it",
     "ferabido_version": "Cargo.toml",
     "mcp_tools, mcp_toolsets": "docs/mcp/cost.md",
     "api_*": "README.md, REST API progress",

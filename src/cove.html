@@ -60,10 +60,10 @@
     <h1>Your own forge. <span class="grad">In one binary.</span></h1>
     <p class="lead">Cove hosts your repositories, issues, pull requests, CI and packages on your own server. It is written in Rust on top of Ferabido, needs no git installation and opens every function to AI agents.</p>
     <div class="hero-actions center">
-      <a class="btn btn-primary btn-lg" href="#features">See all features</a>
+      <a class="btn btn-primary btn-lg" href="#download">Download Cove</a>
       <a class="btn btn-ghost btn-lg" href="{{cove_repo_url}}" rel="noopener">Source on GitHub</a>
     </div>
-    <p class="cove-status"><span class="pill-dot pill-dot-wip" aria-hidden="true"></span>In development. The source is public, there is no release yet.</p>
+    <p class="cove-status"><span class="pill-dot pill-dot-wip" aria-hidden="true"></span>Version {{cove_version}}, an early release. Things may still change before 1.0.</p>
   </div>
   <div class="wrap">
     <div class="shot shot-hero">
@@ -354,8 +354,8 @@ ferabido-server = <span class="hl-s">"={{cove_ferabido_version}}"</span>  <span 
     <h2>Good to know.</h2>
     <div class="faq">
       <details>
-        <summary>Can I download Cove?</summary>
-        <p>There is no release to download yet. Cove is still in development, but its <a href="{{cove_repo_url}}" rel="noopener">source code</a> is public under the MIT license, so you can build it yourself with Rust.</p>
+        <summary>Is Cove ready for daily use?</summary>
+        <p>It is an early version. Settings, tools and the API may still change before 1.0, and no outside party has audited it. Try it, and keep backups of what you store in it.</p>
       </details>
       <details>
         <summary>Do I need AI to use it?</summary>
@@ -367,7 +367,7 @@ ferabido-server = <span class="hl-s">"={{cove_ferabido_version}}"</span>  <span 
       </details>
       <details>
         <summary>What does it run on?</summary>
-        <p>Linux on x86_64 and ARM64, as a single static binary or a container. Windows is not planned as a server platform.</p>
+        <p>Linux on x86_64 and ARM64, as a single static binary or a container. There is also a build for Macs with Apple silicon. Windows is not planned as a server platform.</p>
       </details>
       <details>
         <summary>Do my users need Ferabido?</summary>
@@ -378,14 +378,16 @@ ferabido-server = <span class="hl-s">"={{cove_ferabido_version}}"</span>  <span 
 </section>
 
 <!-- ============================================================ cta -->
-<section class="section cta">
+<section class="section cta" id="download">
   <div class="wrap narrow center">
-    <h2>Cove is on its way. Ferabido is here.</h2>
-    <p class="section-lead">Try the engine behind Cove on your own repositories today.</p>
+    <h2>Try Cove {{cove_version}}.</h2>
+    <p class="section-lead">One file, free under the MIT license. Unpack it, start it and open the address it prints.</p>
     <div class="hero-actions center">
-      <a class="btn btn-primary btn-lg" href="../#install">Get Ferabido</a>
-      <a class="btn btn-ghost btn-lg" href="../docs/library/">Read the library guides</a>
+      <a class="btn btn-primary btn-lg" href="{{cove_download}}-x86_64-unknown-linux-musl.tar.gz">Linux x86_64</a>
+      <a class="btn btn-ghost btn-lg" href="{{cove_download}}-aarch64-unknown-linux-musl.tar.gz">Linux ARM64</a>
+      <a class="btn btn-ghost btn-lg" href="{{cove_download}}-aarch64-apple-darwin.tar.gz">macOS, Apple silicon</a>
     </div>
+    <p class="cove-status"><a href="{{cove_repo_url}}/blob/v{{cove_version}}/docs/quick-start.md" rel="noopener">Quick start</a> · <a href="{{cove_repo_url}}/releases/tag/v{{cove_version}}" rel="noopener">Release notes and checksums</a></p>
   </div>
 </section>
 
@@ -402,6 +404,7 @@ ferabido-server = <span class="hl-s">"={{cove_ferabido_version}}"</span>  <span 
       <a href="#agents">For agents</a>
       <a href="#features">Features</a>
       <a href="#gitea">Coming from Gitea</a>
+      <a href="#download">Download</a>
       <a href="{{cove_repo_url}}" rel="noopener">Source code</a>
     </nav>
     <nav aria-label="Ferabido">
